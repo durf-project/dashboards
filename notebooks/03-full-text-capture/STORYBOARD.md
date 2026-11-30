@@ -1,175 +1,112 @@
-# Theme 3 dashboard storyboard
+# Theme 3 dashboard storyboard · v1.1
 
-Updated 18 November 2026. The existing dashboard implements `theme3-publications-v8`. The publisher section below is a proposed addition for review; this document update does not implement it. Other sections describe the current agreed design and supersede older appended decisions.
+Dashboard version: **v1.1**. Status: **release**. Updated: **30 November 2026**.
 
-## Audience and purpose
+This is the accepted storyboard for the v1.1 dashboard. Earlier proposals are superseded. The release keeps the existing data baseline and publication-matching definition; it corrects presentation and access-reporting aggregation and adds inspectable detail.
 
-Theme 3 leads and repository teams need a baseline for institutional full-text capture, supporting digital resilience, Taverne and future TDM/AI use. Pascal's Activity 1 calls for coverage by repository over time; the current view compares publication cohorts from 2021–2025 at one observation date.
+## Purpose and audience
 
-The story is **institutional PDF coverage → source-reported access → organisation differences → publisher-specific gaps within organisations → redundancy → reported Taverne contribution**. Publisher comparisons help identify where repository teams can focus follow-up. They describe the PDF evidence in the source; they do not assign responsibility for a gap to a publisher or institution.
+Theme 3 leads and repository teams need Pascal's Activity 1 baseline: the proportion of publication metadata with institutional PDF evidence, by repository and publication year. The broader goals are digital resilience, Taverne and future TDM/AI use. The dashboard asks **How much of our research has an institutional copy?**
 
-Use Storytelling with Data principles throughout: one clear reader question per view, consistent axes and encodings, direct labels, counts alongside rates, and progressive disclosure for detail. References already used in the project: https://www.storytellingwithdata.com/blog/2021/8/16/exploring-data-is-different-than-explaining-data and https://www.storytellingwithdata.com/blog/2022/2/1/swdchallenge-declutter-and-focus.
+Start with the observed PDF gap, connect it to redundancy, explain access reporting, show the reported Taverne contribution, and place publishers last for follow-up. Every finding describes the available harvest. A PDF link is a custody proxy, not verified public retrieval, main-text content or long-term preservation.
 
-## Shared counting and interaction rules
+## Shared presentation rules
 
-- Default to publication years 2021–2025 and the currently included publication types. All mapped type labels starting with COAR and doctoral theses are excluded before matching and every statistic. Keep the exclusion explanation in methods/audit material rather than dashboard narrative.
-- Count distinct publication keys. DOI is primary; DOI-less matching requires title, year and the full supplied sorted author-surname list. Incomplete signatures retain separately counted and flagged repository-record identities. See `theme-3-deduplication.md` for normalisation and limitations.
-- Institutional attachment URLs with PDF format evidence are the agreed repository-copy proxy. Publisher links, DOI resolvers and other external links do not count as institutional PDFs. A missing observed PDF does not establish that no local file exists.
-- Organisation-level PDF status uses evidence from that organisation's selected repository records. A PDF in another organisation does not fill its local gap. Where one organisation has several repository endpoints, deduplicate publication keys across those endpoints before computing organisation measures; retain endpoint detail in the audit.
-- Keep source access labels and count distinct publications within each label. Labels may overlap across matched records; never replace them with a synthetic exclusive classification. Source-record counts remain available for reconciliation.
-- Persistent left-sidebar checkbox filters cover organisations/repositories, publication types and years, with Select all, Clear and Reset. Active scope is visible. Selecting an organisation opens its detail; All organisations restores the overview while retaining year/type filters.
-- Preserve source projections, mapping tables, matching links, file evidence, every metric SQL definition, intermediate calculations, hashes and run versions. SQL panels default to complete source queries against DuckLake, with local prepared-table queries separately labelled.
-- Source data quality is being addressed separately. Continue using the existing evidence boundary and audit trail; this storytelling update does not redesign the source-quality work.
+Keep the shared DURF design system, Theme 3 accent, left-hand filters, light/dark behaviour, normal page scrolling, SQL inspection and chart embeds. Every section repeats the current publication-year, repository and type scope, observation date and dashboard version. Titles and highlights recalculate with filters. Empty groups show no data; zero denominators never become 0%.
 
-## 1. Overall institutional PDF coverage
+Use direct counts alongside percentages, consistent 0–100% scales for percentage bars, and visible labels. Shared colours encode recorded PDFs and observed gaps; colour is never the only signal. Highlight without changing bar alignment or adding decorative outlines. Explain count-based ranking when bar length shows a percentage.
 
-**Reader question:** What share of the covered publication population has an institutional PDF recorded?
+Start each section with the selection total. Institution and publication-year detail is available through explicit expansion controls; the overall publication-year chart remains visible. Labels such as Explore institution make interaction discoverable. Progressive detail keeps the page compact.
 
-Use one horizontal proportion bar with the observed PDF percentage prominent and distinct publication counts beside it. The complementary segment is No institutional PDF observed. Show the selected publication period, covered repositories and observation date.
+## 1. Institutional PDF coverage and publication-year cohorts
 
-Denominator: distinct selected publication keys. Numerator: selected keys with institutional PDF evidence in the selected repository scope. A recorded URL is a custody proxy, not verification of retrieval or permanent preservation.
+Reader question: where is institutional PDF evidence absent from the selected records?
 
-## 2. PDF coverage by source-reported publication access
+Default headline: **88,346 selected publications have no institutional PDF observed**. The prominent missing share is **32.9%** of **268,873** selected distinct publications; **180,527** have a PDF recorded. Keep the available count and percentage alongside the gap.
 
-**Reader question:** How does institutional PDF coverage differ across the access labels supplied by repositories?
+Default cohort finding: **2021 has the largest observed PDF gap: 22,573 publications**. Its bar fills **39.2%**, calculated from 22,573 / 57,512, on the same 0–100% missing scale as every other year. Highlight the largest missing count, retaining rates and population sizes as context. Ties are explicit.
 
-Use aligned horizontal coverage bars with source-record counts, distinct publication counts and distinct PDF-bearing publication counts. Retain Open access, Restricted, Embargoed, Metadata only and Unknown. A publication can contribute to several source-label rows; publication row totals are not additive. The source-record column reconciles separately.
+Years are publication cohorts observed in one snapshot, not historical deposit progress. Conflicting reported years can place a matched publication in several cohorts; yearly counts are not automatically additive. A genuine uptake/backlog trend requires comparable repeated observations.
 
-For each label, count the distinct selected keys with that label. Its PDF numerator uses records carrying that same label. Missing labels stay Unknown even where another record for the same publication has a known label. Publication access and attachment access remain separate fields.
+Expand institutional comparison and publication-type detail. Use local PDF evidence for the selected institution; another institution's PDF does not fill its local gap. Shared publications can occur in several institutions, so institution totals must not be summed into a unique selection total.
 
-## 3. Organisation comparison and existing drill-downs
+## 2. Redundancy across the retained federation
 
-**Reader question:** Where does institutional PDF coverage differ, and how large are the populations behind the percentages?
+Default headline: **6.1% have PDFs recorded in two or more repositories**, representing **16,396** selected distinct publications.
 
-Keep the organisation comparison with PDF coverage, distinct publication volume and the count without observed institutional PDFs. Show counts alongside rates and avoid performance-league-table wording.
+The filters select the publication population; location evidence spans the full retained snapshot, including records from other repositories and reported publication years. The 0 / 1 / 2+ distribution uses distinct repository endpoints, not verified independent preservation systems or identical file versions.
 
-Selecting an organisation opens its publication-type and publication-year detail. Year is Publication year: these are cohorts at a single observation, rather than changes in deposit performance. Existing year/type filters also scope the planned publisher section.
+Default reconciliation: **88,346 (32.9%)** have no PDF on selected records; **88,238 (32.8%)** have no PDF location anywhere in the full snapshot. The remaining **108** have PDF evidence only on matched records outside the active selection. State this boundary explicitly and retain its reconciliation SQL. Reported years are not deposit dates.
 
-Organisation totals overlap for jointly authored publications and must not be added into a national unique total.
+## 3. Access reporting and PDF availability
 
-## 4. Publisher-specific PDF gaps — proposed addition
+Default headline: **32.6% of selected publications have no PDF recorded and are labelled Metadata only or Unknown**.
 
-### Decisions from the discussion
+Numerator: **87,579**, consisting of **69,295** Unknown-only and **18,284** Metadata-only publications without selected-record PDF evidence. Denominator: **268,873**, all selected publications. This is a share of the entire selection, not a share of the missing-PDF subset.
 
-- Two linked charts: an overview covering all organisations, followed by all-publisher detail for one selected organisation.
-- Each organisation has its **own** top three publisher groups, chosen by total distinct publication volume within that organisation and the active year/type filters.
-- Plot missing-PDF percentages, not publisher market share. Each publisher has its own denominator.
-- Combine imprints and spelling variants into parent publishing groups through an explicit, inspectable mapping.
-- A source record listing multiple publishers is a metadata error. Do not choose the first publisher or assign the record to every publisher.
-- Keep the initial drill-down focused on publishers. An additional timeline is not part of the proposed first implementation.
+Supporting statement: no institutional PDF is recorded for **0.3%** of publications consistently labelled Open access (**436 / 129,373**) and **0.5%** consistently labelled Embargoed (**122 / 26,672**). Calculate each rate from that group's own total; never hardcode a less-than-1% claim when filters can change the finding. Say recorded PDF rather than asserting verified full-text availability.
 
-### Chart A: all organisations and their most important publishers
+Source records have one access report, but matched publications can contain several records with different or missing reports. Count each publication once in the main view by its exact reporting pattern. Single-label sets retain the supplied label. Unknown means every selected record lacks a usable label. Different reports across records includes known-plus-missing and differing known reports; it is not automatically a conflict or a new access status. Do not select a winning label or infer Closed.
 
-**Reader question:** For each organisation, how large is the PDF gap for its highest-volume publishers and its remaining publishers?
+| Reporting pattern | Publications | PDF recorded | No PDF recorded |
+| --- | ---: | ---: | ---: |
+| Open access only | 129,373 | 128,937 | 436 |
+| Embargoed only | 26,672 | 26,550 | 122 |
+| Metadata only | 18,284 | 0 | 18,284 |
+| Restricted only | 3 | 3 | 0 |
+| Unknown on every matched record | 69,295 | 0 | 69,295 |
+| Different reports across records | 25,246 | 25,037 | 209 |
+| **All selected publications** | **268,873** | **180,527** | **88,346** |
 
-**Form:** A grouped horizontal bar chart. Each organisation forms a clearly separated block containing up to four bars: its top publisher, second publisher, third publisher, and Others. Publisher names are directly labelled within each block because the top three can differ between organisations.
+Use the same publication-wide selected-record PDF evidence in the access table and overall KPI. Expand exact report combinations. Keep yearly and institutional detail on the same counting rules.
 
-All bars use a common 0–100% horizontal axis labelled **Publications without an institutional PDF (%)**. Use one consistent gap colour. Do not colour bars by volume rank: rank 1 can mean a different publisher in another organisation. Use organisation labels, spacing and direct values for grouping rather than a large colour legend.
+A separate warning-styled **Access data quality** button exposes overlapping source-label counts and both PDF evidence scopes. The former 34.5% Unknown represents **92,693** publications with at least one missing report; **23,398** also have known reports elsewhere. **23,193** have PDFs on another selected record. Different known labels occur for **2,652** publications. These diagnostic populations overlap.
 
-Order publishers within an organisation by total publication volume; keep Others last. Do not select or reorder the top three by missing-PDF rate or missing-PDF count. Use a stable publisher-name tie-break when publication volumes are equal. Fewer than three eligible publishers means fewer named bars, without empty placeholders. Show an Others bar only when a remaining publisher population exists.
+The retained harvest strongly associates access reports with file-record presence. Near-complete observed OA PDF coverage cannot demonstrate complete real-world archiving. Keep source limitations visible and preserve original source labels and record identities.
 
-For each bar show **missing percentage** and supporting **missing / total publications**, for example `20% · 20 / 100`. Display names such as Elsevier, Springer Nature and Wiley rather than positional labels such as Publisher 1. A zero denominator is not a 0% rate.
+## 4. Reported Taverne contribution
 
-Organisation blocks follow the organisation overview's ordering; publisher ranks are local to each block. Keep the plot vertically scrollable/readable rather than compressing all organisation labels and bars into one viewport.
+Show the proportion of observed institutional-PDF publications carrying a reported Taverne marker: **46,392 / 180,527 = 25.7%** by default. Keep all marked selected publications (**46,469**) as context.
 
-**Title:** “Where are institutional PDFs missing among each organisation's largest publishers?” A finding-led subtitle can be added only when supported by the calculated matrix described below.
+Follow the original extraction rule: the first licence of the first file says exactly taverne. Count each publication once. Missing markers do not establish non-use or ineligibility; marked publications without observed PDFs remain inspectable. Do not claim a causal effect of Taverne from these figures.
 
-**Illustrative example — invented values, not source results:**
+## 5. Publisher gaps in context
 
-| Organisation | Local publisher group | Publication-volume rank | Missing PDF rate |
-| --- | --- | --- | ---: |
-| University A | Elsevier | 1 | 20% |
-| University A | Springer Nature | 2 | 40% |
-| University A | Wiley | 3 | 5% |
-| University A | Others: remaining 20 publisher groups | — | 60% |
-| University B | Its own three highest-volume groups + Others | Local ranking | Independently calculated |
+Default headline: **Elsevier and Springer Nature: 26.3% of publications, 22.0% of the observed PDF gap**.
 
-The percentages are separate rates with separate denominators. **Do not stack the four percentages or force them to sum to 100%.**
+Rank the overall chart by distinct missing-PDF count. Elsevier has **10,309** gaps and Springer Nature **9,125**, followed by Wiley at **4,322**. Label Elsevier **largest gap by publication count** and Springer Nature **second-largest gap by publication count**. Include ties at the highlight cutoff. These rank labels describe counts while bar widths show each publisher's missing percentage, on a shared 0–100% scale.
 
-### Exact calculations
+Every publisher has a visible bar, direct missing/total counts and its own missing rate. Highlight leaders with clear text, not extra outlines or shapes. The combined shares in the headline describe this selection, not the national publishing market. Use all selected publications as the volume-share denominator and all selected observed gaps as the gap-share denominator.
 
-For organisation `o` and normalised parent publisher `p`, within the active filters:
+The explanatory combined-availability paragraph and highlighted-publisher summary table were removed because they repeated the view. Their underlying calculations remain inspectable in SQL and provenance.
 
-- `N(o,p)` = distinct publication keys assigned unambiguously to `p` for `o`, including publications both with and without a local PDF.
-- `M(o,p)` = those distinct keys with no institutional PDF observed in organisation `o`.
-- Displayed rate = `100 × M(o,p) / N(o,p)`.
-- Top three = the three publisher groups with the largest `N(o,p)`, **not** the largest `M(o,p)` or `M(o,p)/N(o,p)`.
+Expand institutional detail: each institution has its own top three publishers by total publication volume, plus pooled Others. Its rate uses that institution/publisher's own distinct publication total. Others is pooled numerator / pooled denominator, never an average of percentages. Selecting an institution reveals all its publishers.
 
-Others pools all eligible publisher groups outside that organisation's top three. Its numerator and denominator are calculated over the distinct publication-key union of those groups:
+**Publisher gaps by publication year** has local Publisher and Publication year dropdowns, Reset this view and 50-row pagination. Local controls do not change the main selection or group denominators. SQL, provenance and publisher embeds preserve the local publisher/year scope; pagination changes display only.
 
-`Others rate = 100 × missing keys in the remaining groups / all keys in the remaining groups`.
+Keep missing and conflicting attribution behind a distinct warning-styled **Publisher data quality** button. Show selection-wide publication counts separately from overlapping institution/publication-pair counts, with an institution breakdown and searchable raw-name mapping reference. The mapping reference covers the full snapshot and is explicitly independent of active filters.
 
-This is a pooled rate, **not an unweighted mean of publisher percentages**, the percentage of publishers with missing PDFs, or the share of all missing PDFs attributable to other publishers. The number of publisher groups pooled into Others can appear as supporting context.
+Parent groups use inspectable exact aliases; do not guess from substrings. Explicit multiple publishers and conflicting assignments remain errors. Missing assignments are separate. Neither enters named-publisher rankings or Others; both remain in overall totals. Selection-wide publisher totals deduplicate across institutions and flag cross-institution conflicts.
 
-Changing years or types recalculates local publisher volumes, the top three and all rates. Selecting an organisation changes the detail view, not its PDF evidence scope or publisher-attribution rule. Never use a national publisher denominator for an organisation-specific rate.
+## Counting, scope and audit contract
 
-### Chart B: all publishers for the selected organisation
+- Retained source: DuckLake snapshot **740**, run **20261118T075724857675Z**. This release does not reharvest or repair upstream metadata.
+- Publication-matching definition: **theme3-publications-v9**. DOI first; otherwise title + publication year + the full normalised sorted author-surname list. Incomplete signatures remain separately keyed and flagged. Matching does not validate every supplied DOI or publication identity.
+- Metric-registry revision: **dashboard-1.1-access-audit-1**. Dashboard release, data snapshot, calculation definition and build ID are separate identifiers.
+- Default publication years: 2021–2025. Existing excluded type mappings and doctoral theses remain excluded before matching. Keep technical exclusions in methods/audit, not the main story.
+- Institutional attachment URLs require PDF format evidence. Exclude publisher-only, DOI-resolver and unrecognised external links from institutional PDF measures. Non-PDF-only support counts exclude publications linked to a PDF elsewhere in the snapshot.
+- Preserve source projections, record and publication identities, mappings, evidence, executed SQL, intermediate results, checksums and render provenance. Complete DuckLake queries must define their derived columns; local prepared-table queries are labelled separately.
+- Test distinct-count invariants, subset numerators, own-group denominators, overlapping record reports, ties, empty selections and zero denominators. Compare exact values before rounding. Export and embed scope must agree with the page.
+- Numerical/source audits and focused UI checks passed. All 33 interaction assertions passed in isolated workflow batches. A longer single-process simulator stress run exceeded its approximately 4 GB heap; this remains a documented limitation, not a claim about browser memory stability.
 
-**Reader question:** Which publisher groups account for the selected organisation's observed PDF gaps, considering publication volume as well as the percentage missing?
+## Versioning and publication
 
-Selecting an organisation block or its label opens a linked detail chart below the overview. Show **all eligible publisher groups for that organisation**, including those previously pooled into Others. The title identifies the organisation and active years. Use horizontal bars on the same 0–100% scale, ordered by total publication volume, with missing / total counts and the missing percentage directly labelled.
+The stable URL **https://durf-project.github.io/dashboards/03-full-text-capture.html** is the latest-release entry point. It redirects to the immutable **https://durf-project.github.io/dashboards/03-full-text-capture-v1.1.html** for this release. Preserve query parameters and fragments so filters, embeds and chart anchors survive the redirect. Version-pinned links and embeds remain on their chosen release.
 
-Keep this as one publisher-comparison chart. The existing year/type filters allow focused comparisons without adding more simultaneous plots. Provide an obvious All organisations / Close detail action. A direct selection in the existing organisation comparison should select the same publisher detail.
+The existing proof of concept remains at **https://durf-project.github.io/dashboards/03-full-text-capture-poc.html** because other project material embeds and cites it.
 
-When no organisation is selected, show a short “Select an organisation to inspect all its publishers” prompt in the detail area. Do not substitute a national publisher chart, which would change the question and denominator. Organisation filtering and chart selection must stay in sync; multiple selected organisations can remain in Chart A, while Chart B requires one explicit organisation.
+v1.0 is the retrospective upstream baseline at commit **1a628df1f7652591cc0dd124ea82d561f26b24e0**. v1.1 is this reviewed storytelling/access-reporting release on the same underlying evidence baseline. Keep its published page unchanged. Further compatible iterations receive v1.2, v1.3, etc.; narrow published fixes may use patch versions with affected figures disclosed. A substantially improved/replaced data baseline or material scope/matching/metric change starts v2.0 with a comparability note. Unpublished iterations stay on their candidate version until released.
 
-### Cross-organisation storytelling
+For the next release, add its versioned dashboard file, update the latest redirect, and update this storyboard's version and findings in the same commit. The repository's existing static-page publishing convention supports versioned pages; no workflow change is needed. Audit data and local tooling are outside this publication commit.
 
-The intended insight is whether PDF gaps recur for the same publisher across organisations. Calculate this from the **full organisation × publisher matrix**, including publishers outside each organisation's displayed top three. A publisher hidden in Others is not absent from the analysis.
-
-Any summary must state its coverage: how many organisations have publications from that publisher, their publication volumes, and the range of missing-PDF rates. For example: “Publisher X: missing-PDF rates range from A% to B% across K organisations with publications in this selection.” Values must be calculated, not inserted as a generic claim.
-
-Use “all organisations” only if every organisation in the current comparison has a nonzero eligible denominator for that publisher. A publisher with no publications at an organisation has no rate there; it is not 0% missing. Do not describe gaps as consistently high without an agreed benchmark. A transparent range and organisation count support an initial observation without inventing a high/low threshold.
-
-Keep the cross-organisation annotation brief. The overview and the drill-down provide the detailed evidence; a separate ranking, heatmap or timeline is not needed for this first addition.
-
-### Publisher attribution and errors
-
-Inspect the full source publisher array, `cerif:Publishers.cerif:Publisher`, rather than the original dashboard's first-publisher shortcut. Different language names for one publisher entry are not multiple publisher entries.
-
-If a source record contains multiple publisher entries, flag **Publisher metadata error** before parent-group mapping. Do not silently resolve it by first entry, largest publisher or mapping every entry to a common parent. Conflicting parent-publisher assignments across matched records for the same organisation/publication must also be flagged rather than chosen arbitrarily.
-
-Publications with unresolved publisher attribution remain in the overall organisation publication/PDF statistics, but are excluded from named-publisher ranking and rate calculations until attribution is resolved. Show their distinct count in publisher-section supporting context and make the source records inspectable. Missing publisher information is separately flagged as **Publisher not supplied**. Neither errors nor missing publisher information belongs in Others. This makes publisher-attributable coverage visible without silently losing publications from organisation totals.
-
-Retain raw publisher entries, normalised names, parent-group assignments and mapping version. Reviewable alias/imprint mappings must precede ranking, so publisher spelling variants cannot occupy multiple top-three positions. Ambiguous mappings remain unresolved; they must not be guessed from loose substring matches.
-
-The current retained baseline projection omitted publisher arrays. Before implementation, retain them from the same DuckLake snapshot and verify joins to existing record identities, as was done for author surnames. Preserve the old dashboard and metric runs for comparison.
-
-### Timeline decision
-
-**Recommendation:** use the all-publisher breakdown as the initial drill-down and the existing year filter for temporal focus. This keeps the detail focused on the stated question.
-
-If temporal detail is requested later, offer a separate optional view for **publication-year cohort coverage** for one publisher. A genuine uptake timeline requires repeated comparable observation snapshots or deposit-history evidence. A single source snapshot cannot support a historical deposit-progress line.
-
-### Acceptance checks for the later dashboard implementation
-
-1. Different organisations can have different top-three publishers. A publisher with fewer missing PDFs still appears if its total publication volume places it in the top three.
-2. The local top three uses publications both with and without PDFs; it is not ranked from the missing-PDF subset.
-3. A test organisation with 20 missing PDFs out of 100 publications for Elsevier displays 20%, independent of other organisations or publishers.
-4. If two remaining publishers have 1/10 and 90/100 missing, Others displays `91/110 = 82.7%`, not `(10% + 90%)/2 = 50%`.
-5. Every rate numerator is a distinct-key subset of its own denominator. Shared institutional publications do not create duplicate counts within an organisation/publisher group.
-6. One organisation's PDF cannot fill another organisation's local gap.
-7. Clicking an organisation opens every eligible publisher group for that organisation, without an Others truncation. Clearing the selection restores the overview and keeps year/type filters.
-8. Multiple publisher entries and conflicting assignments are inspectable errors; missing publisher information is separate. Neither enters Others or the top-three ranking.
-9. Cross-organisation statements use the full matrix and show the number of organisations represented. Zero-volume cells do not enter rate summaries as zeroes.
-10. Both charts retain exact source SQL, parent-group mapping, ranking, Others membership, numerators, denominators and results in the audit trail. Embeds preserve organisation/year/type scope and identify the selected organisation.
-
-## 5. Redundancy across the available federation
-
-**Reader question:** Is the institutional PDF observed in zero, one or at least two Dutch repositories?
-
-Keep the 0 / 1 / 2+ distribution over selected distinct publication keys. A repository selection chooses the publication population; redundancy checks all available repositories for that population. It counts observed repository locations, not identical file versions or independent preservation systems.
-
-The existing audit identifies a scope distinction between selected-record PDF coverage and federation-wide redundancy. Retain its explicit definition until a separate decision aligns those views; the publisher extension must use organisation-local PDF evidence.
-
-## 6. Reported Taverne contribution
-
-**Reader question:** What share of observed institutional PDF coverage carries the reported Taverne label?
-
-Keep the primary percentage among institutional-PDF publication groups, with the percentage among all selected groups as supporting context. Follow the original exact first-file/first-licence `#text = 'taverne'` rule, deduplicated by publication key. A missing label is not proof of non-use. Retain discrepancies where a Taverne label appears without observed institutional PDF evidence.
-
-## Supporting evidence and presentation
-
-Non-PDF counts remain supporting detail: count distinct keys with institutional other formats and no matched PDF. Keep format and hosting evidence inspectable. Retain DURF typography, Theme 3 accent, shared navigation, light/dark behaviour and per-chart SQL/embed controls.
-
-Existing source and matching limitations stay in the methods/audit material. Preserve the normal page-scrolling layout and the left filter sidebar; every story section remains reachable. The publisher proposal does not alter the existing dashboard until this storyboard is agreed and implementation is requested.
+The frozen release storyboard is [STORYBOARD-v1.1.md](STORYBOARD-v1.1.md). Update the current storyboard for future releases while preserving earlier versioned copies.
