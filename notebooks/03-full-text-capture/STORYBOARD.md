@@ -2,6 +2,8 @@
 
 Dashboard version: **v1.1**. Status: **release**. Updated: **30 November 2026**.
 
+> Candidate for the next version, with review comments: [STORYBOARD-v1.1.1.md](STORYBOARD-v1.1.1.md).
+
 This is the accepted storyboard for the v1.1 dashboard. Earlier proposals are superseded. The release keeps the existing data baseline and publication-matching definition; it corrects presentation and access-reporting aggregation and adds inspectable detail.
 
 ## Purpose and audience
