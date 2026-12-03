@@ -55,6 +55,13 @@ not alphabetically. Goal wording is quoted from `durf-gantt`'s
 `data/csv/themes.csv`; treat that file as the source of truth if a goal
 changes.
 
+## Tools
+
+The index page also has a **Tools** section: tools for repository and CRIS teams that help reach
+the theme goals, listed in [`tools.json`](tools.json) (title, theme number for the colour,
+description, url, source). They live in their own repositories, for example the
+[metadata extractor](https://github.com/durf-project/metadata-extractor) (theme 2).
+
 ## Running a dashboard
 
 Each notebook is self-contained (a [PEP 723](https://peps.python.org/pep-0723/)
