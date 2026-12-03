@@ -5,5 +5,12 @@
     "description": "Upload PDFs from your repository or CRIS, or pick them from your repository with facets, extract their metadata (in the browser or with bibr) and link them to CRIS records, OpenAlex, OpenAIRE, ORCID, ROR and OpenAPC in the ORI DuckLake. Proof of concept.",
     "url": "https://durf-project.github.io/metadata-extractor/",
     "source": "https://github.com/durf-project/metadata-extractor"
+  },
+  {
+    "title": "Full text capture",
+    "theme": 3,
+    "description": "Fill the records in your repository that have no PDF with the PDF a co-authoring institution already has in its repository: per repository the records you can fill, with facets, a test selection and download scripts. Proof of concept.",
+    "url": "https://durf-project.github.io/metadata-extractor/fulltext/",
+    "source": "https://github.com/durf-project/metadata-extractor#full-text-capture"
   }
 ]
