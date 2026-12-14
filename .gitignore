@@ -22,3 +22,4 @@ uv.lock
 # Local machine state
 .ori-agent
 .ori-preflight
+notebooks/02-metadata-quality/probe/.cache/

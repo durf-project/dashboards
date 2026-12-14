@@ -39,6 +39,8 @@ What the schema check of 3 November 2026 found:
 | `openaire.py` | The RPOs from `"nl-orgs".baseline`, matched on ROR to `openaire.organizations`, their datasources (`openaire.datasources`), harvesting interfaces (OpenAIRE Datasource Manager API) and counts of research products per datasource and projects per organisation per 5-year period (OpenAIRE Graph API, ~4,300 requests, within its 7,200/hour limit). Embeds the result in `../static.html`: `uv run openaire.py [oai-results.json]` |
 | `oai_check.py` | Identify, ListMetadataFormats and ListSets on each OAI-PMH base URL, and which formats and sets of the OpenAIRE CRIS / literature guidelines are offered: `uv run oai_check.py oai-urls.json > oai-results.json`, then pass `oai-results.json` to `openaire.py`. |
 | `oai-urls.json` | The 82 base URLs of the RPOs' CRIS systems and literature repositories (written by `openaire.py`). |
+| `platforms.py` | The software platform of each CRIS system and repository in `openaire-data` (Pure, DSpace, Metis, Converis, EPrints, …): the `platform` field of the OpenAIRE Datasource Manager (`POST /openaire/ds/searchdetails`), otherwise recognised from the interface and website URLs. Embeds `platforms-data` in `../static.html`: `uv run platforms.py` |
+| `preprints.py` | Preprints in `cris.publications`, found per valid DOI by preprint-server DOI prefix (arXiv, bioRxiv/medRxiv, SSRN, OSF, …) and by `openalex.works` type `preprint` (read per Parquet file from the DuckLake, cached in `.cache/`). Embeds `preprints-data` in `../static.html` for the Preprints tab: `uv run preprints.py` |
 
 The OpenAIRE result tables in the DuckLake (`openaire.publications`, `datasets`,
 `software`, `otherresearchproducts`) have empty `collectedfrom`, `organizations`
