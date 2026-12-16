@@ -16,7 +16,7 @@ case_sql=json.loads((run/'dashboard.json.gz').with_name('manifest.json').read_te
 import gzip
 data=json.loads(gzip.decompress((run/'dashboard.json.gz').read_bytes()))
 for metric in data['metrics'].values():
- sql=data['ducklake_prefix']+',\n'+metric['sql'].replace('$WHERE','year BETWEEN 2021 AND 2025').lstrip().removeprefix('WITH ')
+ sql=data['ducklake_prefix']+',\n'+metric['sql'].replace('$WHERE','year BETWEEN 2021 AND 2025').replace('$ACCESS_TYPES','0,1,2,4,8').lstrip().removeprefix('WITH ')
  c.extract_statements(sql)
 report={'passed':True,'client_sql_reconciliations':len(cases),'selections':sorted({x['case'] for x in cases}),'complete_ducklake_queries_parsed':len(data['metrics']),'live_source_requeried':False,'code_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
 (run/'verification/client-sql-verification.json').write_text(json.dumps(report,indent=2)+'\n')

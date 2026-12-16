@@ -35,3 +35,16 @@ python3 notebooks/03-full-text-capture/v2/probe/test_governance.py <run>/verific
 ```
 
 Run the governance check before sealing validation. After a registered semantic change, `governance.py lock` adds only new ID/version entries and rejects changes to existing locks. Future retained source runs can be supplied explicitly with `build.py --baseline-run <source-run>`; matching-definition compatibility and source checksums are checked. The latest governed pointer spans run directories. Every successful build retains a new ledger and automatic comparison.
+
+## Source access and repeated reports
+
+Source access checkboxes select publication cohorts by any selected supplied report. Overall publication/PDF measures stay deduplicated; only the source-access breakdown counts distinct publication/access pairs. See D006 and `governance/source-access-filter.json`. Repeated same-access reports count once across and within institutions. The visible overlap note reports multiple categories, cross-institution differences and within-institution differences separately.
+
+After building, verify the new filter and breakdown before sealing:
+
+```sh
+python3 notebooks/03-full-text-capture/v2/probe/verify_source_access.py
+node notebooks/03-full-text-capture/v2/probe/test_source_access.mjs
+```
+
+The raw-field reference covers both source presets and five access selections. Fixtures cover identical repeats, different access labels within/across institutions, identical multi-label sets across institutions and merged AMC/VUmc endpoints.

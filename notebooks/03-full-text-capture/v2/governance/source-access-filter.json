@@ -1,0 +1,35 @@
+{
+  "version": "1.0.0",
+  "mode": "publication_cohort",
+  "source": "publication-record access_raw projected as access_bit; separate from attached-file access",
+  "choices": [
+    {
+      "bit": 1,
+      "label": "Open access"
+    },
+    {
+      "bit": 4,
+      "label": "Embargoed"
+    },
+    {
+      "bit": 2,
+      "label": "Restricted"
+    },
+    {
+      "bit": 8,
+      "label": "Metadata only"
+    },
+    {
+      "bit": 0,
+      "label": "Unknown"
+    }
+  ],
+  "selection": "Any selected access report selects the deduplicated publication; retain its records in the selected institution/year/type scope for PDF evidence.",
+  "counting": "Access counts use distinct (publication_key, access_bit) pairs; identical access reports count once across and within institutions.",
+  "cross_institution_flag": "At least two selected institutions have different sets of selected access types for the same publication.",
+  "within_institution_flag": "A publication has more than one selected access type within at least one institution.",
+  "flag_denominator": "Distinct selected publications; cross-institution and within-institution flags can overlap.",
+  "overall_totals": "Overall publication and PDF figures remain distinct publication_key counts.",
+  "decision_id": "D006",
+  "status": "confirmed"
+}

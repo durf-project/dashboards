@@ -39,6 +39,13 @@ def registry():
   queries['access_'+suffix]=('Attached-PDF access combinations by '+col,grouped+' SELECT '+col+',mask,COUNT(DISTINCT publication_key) publications FROM pubs GROUP BY '+col+',mask;')
   queries['redundancy_'+suffix]=('Full-snapshot PDF location groups by '+col,grouped+" SELECT "+col+",CASE WHEN locations=0 THEN '0' WHEN locations=1 THEN '1' ELSE '2+' END pdf_locations,COUNT(DISTINCT publication_key) publications FROM pubs GROUP BY ALL;")
   queries['taverne_'+suffix]=('Same-file open Taverne evidence by '+col,grouped+' SELECT '+col+',COUNT(DISTINCT publication_key) publications,COUNT(DISTINCT publication_key) FILTER(WHERE flags&4096<>0) open_taverne_pdf FROM pubs GROUP BY '+col+';')
+ queries['source_access_counts']=('Distinct publication-access counts; repeated identical reports collapse','''WITH selected AS (SELECT * FROM v2_memberships WHERE $WHERE) SELECT access_bit,COUNT(DISTINCT publication_key) publications FROM selected WHERE access_bit IN ($ACCESS_TYPES) GROUP BY access_bit ORDER BY access_bit;''')
+ queries['source_access_quality']=('Multiple source access reports across and within institutions','''WITH selected AS (SELECT * FROM v2_memberships WHERE $WHERE), org_types AS (
+ SELECT publication_key,institution_key,list_sort(list(DISTINCT access_bit)) reported_types FROM selected WHERE access_bit IN ($ACCESS_TYPES) GROUP BY publication_key,institution_key
+ ), per_pub AS (
+ SELECT publication_key,COUNT(*) institutions,COUNT(DISTINCT reported_types) different_sets,bool_or(len(reported_types)>1) within_institution FROM org_types GROUP BY publication_key
+ ), pair_counts AS (SELECT publication_key,COUNT(DISTINCT access_bit) accesses FROM selected WHERE access_bit IN ($ACCESS_TYPES) GROUP BY publication_key)
+ SELECT COUNT(DISTINCT p.publication_key) publications,coalesce(SUM(c.accesses),0) access_counts,COUNT(DISTINCT p.publication_key) FILTER(WHERE c.accesses>1) multiple_access,COUNT(DISTINCT p.publication_key) FILTER(WHERE p.institutions>1 AND p.different_sets>1) cross_institution,COUNT(DISTINCT p.publication_key) FILTER(WHERE p.within_institution) within_institution FROM per_pub p JOIN pair_counts c USING(publication_key);''')
  return {key:{'name':name,'sql':sql,'unit':'deduplicated publication_key unless explicitly stated otherwise'} for key,(name,sql) in queries.items()}
 if __name__=='__main__':
  import json

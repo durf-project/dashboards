@@ -17,7 +17,7 @@ def semantic(metric,queries):
 def rule_semantics():
  policy=read(HERE/'policy.json')
  for key in ['source_snapshot_id','source_run','source_harvest_month','decisions_confirmed_on','confirmed_by_user']:policy.pop(key,None)
- return {'stages_sha256':hashlib.sha256((HERE/'stages.sql').read_bytes()).hexdigest(),'client_model_sha256':hashlib.sha256((HERE/'model.js').read_bytes()).hexdigest(),'policy':policy,'partners':read(HERE/'partners.json')}
+ return {'stages_sha256':hashlib.sha256((HERE/'stages.sql').read_bytes()).hexdigest(),'client_model_sha256':hashlib.sha256((HERE/'model.js').read_bytes()).hexdigest(),'policy':policy,'partners':read(HERE/'partners.json'),'source_access_filter':read(GOV/'source-access-filter.json')}
 def check_rule_lock(inputs=None):
  rules=read(GOV/'ruleset.json');key=rules['id']+'@'+rules['version'];fingerprint=digest(inputs if inputs is not None else rule_semantics())
  assert read(GOV/'rules-lock.json').get(key)==fingerprint,'Transformation rules changed without a ruleset version/lock change: '+key
@@ -34,7 +34,7 @@ def contracts(queries,register=None,decisions=None,locks=None):
   fingerprint=digest(semantic(m,queries));hashes[key]=fingerprint
   assert locks.get(key)==fingerprint,'Metric definition changed without a new ID/version and lock entry: '+key
  for ids in register['sections'].values():assert set(ids)<=set(m['id'] for m in register['metrics'])
- return {'rule_semantics_sha256':check_rule_lock(),'register':register,'decisions':decisions,'ruleset':read(GOV/'ruleset.json'),'semantic_hashes':hashes,'register_sha256':digest(register),'decisions_sha256':digest(decisions)}
+ return {'rule_semantics_sha256':check_rule_lock(),'source_access_filter':read(GOV/'source-access-filter.json'),'register':register,'decisions':decisions,'ruleset':read(GOV/'ruleset.json'),'semantic_hashes':hashes,'register_sha256':digest(register),'decisions_sha256':digest(decisions)}
 def add_locks(queries):
  path=GOV/'metric-lock.json';locks=read(path) if path.exists() else {}
  for m in read(GOV/'metric-register.json')['metrics']:
@@ -48,14 +48,14 @@ def where(scope):
  terms=[]
  for col,key in [('repository','repositories'),('publication_type','types')]:terms.append(col+' IN ('+','.join(map(quote,scope[key]))+')' if scope[key] else 'FALSE')
  terms.append('(year BETWEEN '+str(int(scope['from']))+' AND '+str(int(scope['to']))+(' OR year IS NULL' if scope.get('unknown_year') else '')+')')
- return ' AND '.join(terms)
+ base=' AND '.join(terms);codes=scope.get('record_access',[0,1,2,4,8]);return base if len(codes)==len(read(GOV/'source-access-filter.json')['choices']) else base+' AND '+('publication_key IN (SELECT publication_key FROM v2_memberships WHERE '+base+' AND access_bit IN ('+','.join(str(int(v)) for v in codes)+'))' if codes else 'FALSE')
 def scope_for(c,case):
  condition=' WHERE durf_partner' if case=='durf_partners' else ''
- return {'preset':case,'preset_version':'1.0.0','repositories':[r[0] for r in c.execute('SELECT repository FROM v2_institution_rules'+condition+' ORDER BY repository').fetchall()],'types':[r[0] for r in c.execute('SELECT DISTINCT publication_type FROM v2_memberships ORDER BY publication_type').fetchall()],'from':2021,'to':2025,'unknown_year':False,'file_access':'any','taverne':'any'}
+ return {'preset':case,'preset_version':'1.0.0','repositories':[r[0] for r in c.execute('SELECT repository FROM v2_institution_rules'+condition+' ORDER BY repository').fetchall()],'types':[r[0] for r in c.execute('SELECT DISTINCT publication_type FROM v2_memberships ORDER BY publication_type').fetchall()],'from':2021,'to':2025,'unknown_year':False,'file_access':'any','taverne':'any','record_access':[0,1,2,4,8],'record_access_mode':'publication_cohort'}
 def run_queries(c,queries,scope):
  out={}
  for key,m in queries.items():
-  sql=m['sql'].replace('$WHERE',where(scope));cur=c.execute(sql);out[key]={'columns':[v[0] for v in cur.description],'rows':[list(r) for r in cur.fetchall()],'sql':sql}
+  sql=m['sql'].replace('$WHERE',where(scope)).replace('$ACCESS_TYPES',','.join(str(int(v)) for v in scope.get('record_access',[0,1,2,4,8])) or 'NULL');cur=c.execute(sql);out[key]={'columns':[v[0] for v in cur.description],'rows':[list(r) for r in cur.fetchall()],'sql':sql}
  return out
 def operand(results,spec):
  q=results[spec['query']];rows=[dict(zip(q['columns'],r)) for r in q['rows']]
@@ -82,7 +82,7 @@ def open_database(bundle):
  import duckdb
  c=duckdb.connect(bundle['database'],read_only=True);c.execute('ATTACH '+quote(bundle['baseline_database'])+' AS baseline (READ_ONLY)');return c
 def common_scope(a,b):
- return {**b,'preset':'common_scope','repositories':sorted(set(a['repositories'])&set(b['repositories'])),'types':sorted(set(a['types'])&set(b['types'])),'from':max(a['from'],b['from']),'to':min(a['to'],b['to']),'unknown_year':a['unknown_year'] and b['unknown_year']}
+ return {**b,'record_access':sorted(set(a.get('record_access',[0,1,2,4,8]))&set(b.get('record_access',[0,1,2,4,8]))),'preset':'common_scope','repositories':sorted(set(a['repositories'])&set(b['repositories'])),'types':sorted(set(a['types'])&set(b['types'])),'from':max(a['from'],b['from']),'to':min(a['to'],b['to']),'unknown_year':a['unknown_year'] and b['unknown_year']}
 def compare(before,after,connections=None):
  connections=connections or {};cache={}
  report={'before_build':before['build_attempt_id'],'after_build':after['build_attempt_id'],'data_changed':before['dataset_fingerprint']!=after['dataset_fingerprint'],'fact_rules_compatible':before['fact_rules_fingerprint']==after['fact_rules_fingerprint'],'runtime_changed':None if not before.get('runtime') or not after.get('runtime') else before['runtime']!=after['runtime'],'note':'Replays use the current runtime; a runtime change requires review. Differences are changes in recorded evidence, not proof of actual deposits or preservation progress.','selections':{}}
@@ -125,7 +125,7 @@ def register_markdown(register):
  return '\n'.join(lines)+'\n'
 def comparison_markdown(report,bundle):
  lines=['# Theme 3 data and rule change report','', 'Build: '+bundle['build_attempt_id']+'. Data snapshot: '+str(bundle['source_snapshot_id'])+'. Ruleset: '+bundle['ruleset']['id']+' '+bundle['ruleset']['version']+'.','', '## Current scope and denominators','', '| Scope | Metric | Numerator | Denominator | Value | Decision |','| --- | --- | ---: | ---: | ---: | --- |']
- ids=['institutional_pdf_coverage','institutional_pdf_gap','taverne_marker_share_legacy_pdf','taverne_marker_share_pdf','open_taverne_share_pdf','open_taverne_share_all']
+ ids=['institutional_pdf_coverage','institutional_pdf_gap','taverne_marker_share_legacy_pdf','taverne_marker_share_pdf','open_taverne_share_pdf','open_taverne_share_all','source_access_multiple_report_share','source_access_cross_institution_share','source_access_within_institution_share']
  for case,s in bundle['selections'].items():
   for id in ids:
    m=s['metrics'][id];v='—' if m['value'] is None else f"{100*m['value']:.1f}%";lines.append(f"| {case} | {id} | {m['numerator']:,} | {m['denominator']:,} | {v} | {m['decision_status']} |")

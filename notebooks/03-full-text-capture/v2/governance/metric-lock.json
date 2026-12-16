@@ -11,5 +11,13 @@
   "pdf_licence_distribution@1.0.0": "d2cb821c4408a4ddfad2d819301151e3dcb2ed146052a1f1e3bf17526a2adfc3",
   "publisher_pdf_gap@1.0.0": "d9cd8c4a58f7fb82fbb05a7cf74dcfbcd5bd420ca777f1a849dc818e9dee867a",
   "registered_source_records@1.0.0": "9908d0d64f67440ad7eae32fe91ee0169c841d99468da76e2a9c6e6987b63d0c",
-  "institutional_pdf_entries@1.0.0": "76551ad00cd252f071d77a3a4c8f71312e2960454eaafdcaade837e48592247a"
+  "institutional_pdf_entries@1.0.0": "76551ad00cd252f071d77a3a4c8f71312e2960454eaafdcaade837e48592247a",
+  "source_access_distribution@1.0.0": "8cb95477d08465ec6d4d3dd33c86abc19adaa1eec60a05a37f8e3907f2a9003d",
+  "source_access_multiple_report_share@1.0.0": "2b9dca1f8c9583247ceea3a3d8b540d8e7e9c825bf147d91d2a8f577a6ac41fe",
+  "source_access_cross_institution_share@1.0.0": "0dcaca23549042aa3912396dc03364df1d480f0a4172806a1c03e18a82678888",
+  "source_access_within_institution_share@1.0.0": "861602961bab84303ed067b7b915da93d417f1ec4034181964dffba199f88457",
+  "source_access_distribution@1.0.1": "e594a861bc1ae818cacc8ed70daca45103172a42ed7803f9e55c07c7493043aa",
+  "source_access_multiple_report_share@1.0.1": "ee5dc3dede702fecad6cd268f72f5280cd92fba3e8b7f7df4e859e0fbf1a6bf5",
+  "source_access_cross_institution_share@1.0.1": "2f9278161b093d9589f9274ba1235b992ffb1f22c45fde038aba86e1fbfe0f61",
+  "source_access_within_institution_share@1.0.1": "53d5eca153339e5aee6aecc2a25613eff76506c329b8a592d575548347f6ca1a"
 }

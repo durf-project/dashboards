@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "register_version": "1.0.0",
+  "register_version": "1.1.1",
   "date": "2026-12-16",
   "change_policy": "Meaning, numerator, denominator, unit, exclusions, source interpretation or scope changes require a new metric version or distinct metric ID. Presentation-only changes do not. Provisional definitions do not become confirmed through technical tests.",
   "metrics": [
@@ -633,6 +633,188 @@
       "lifecycle": "active",
       "kind": "distribution_count",
       "category_column": "file_access_bit"
+    },
+    {
+      "version": "1.0.1",
+      "counting_unit": "distinct publication_key + access_bit combination",
+      "source_fields": [
+        "publication_key",
+        "access_raw / access_bit",
+        "institution_key",
+        "repository",
+        "publication_type",
+        "year"
+      ],
+      "rules": [
+        "matching.theme3-publications-v9",
+        "source-access-filter-v1"
+      ],
+      "missing_values": "Unknown is the absent/unmapped source publication-access field. Do not infer Closed or Hybrid. Empty denominators produce null.",
+      "scope": "Selected publication cohort; access breakdown includes only checked source labels. Overall PDF measures retain all selected records of cohort publications.",
+      "limitations": [
+        "Source reports can disagree; access-category counts overlap. Overall publication and PDF totals remain deduplicated."
+      ],
+      "owner": "Theme 3 product owner; named metric steward not yet assigned",
+      "effective_from": "2026-12-16",
+      "decision_status": "confirmed",
+      "validation": [
+        "Distinct publication/access pair identity",
+        "Same-access repeats collapse across and within institutions",
+        "Cross/within flags may overlap",
+        "SQL/client/source reconciliation"
+      ],
+      "decision_id": "D006",
+      "id": "source_access_distribution",
+      "name": "Source-reported publication access",
+      "meaning": "Each publication counts once per distinct selected access type, across all selected institutions. Category shares may sum above 100%.",
+      "sql_query": "source_access_counts",
+      "numerator": {
+        "query": "source_access_counts",
+        "column": "publications",
+        "meaning": "Distinct publications reporting this selected access type"
+      },
+      "denominator": {
+        "query": "source_access_quality",
+        "column": "publications",
+        "meaning": "Distinct selected scholarly publications"
+      },
+      "kind": "distribution",
+      "category_column": "access_bit"
+    },
+    {
+      "version": "1.0.1",
+      "counting_unit": "distinct scholarly publication",
+      "source_fields": [
+        "publication_key",
+        "access_raw / access_bit",
+        "institution_key",
+        "repository",
+        "publication_type",
+        "year"
+      ],
+      "rules": [
+        "matching.theme3-publications-v9",
+        "source-access-filter-v1"
+      ],
+      "missing_values": "Unknown is the absent/unmapped source publication-access field. Do not infer Closed or Hybrid. Empty denominators produce null.",
+      "scope": "Selected publication cohort; access breakdown includes only checked source labels. Overall PDF measures retain all selected records of cohort publications.",
+      "limitations": [
+        "Cross-institution and within-institution groups can overlap; do not add their percentages."
+      ],
+      "owner": "Theme 3 product owner; named metric steward not yet assigned",
+      "effective_from": "2026-12-16",
+      "decision_status": "confirmed",
+      "validation": [
+        "Distinct publication/access pair identity",
+        "Same-access repeats collapse across and within institutions",
+        "Cross/within flags may overlap",
+        "SQL/client/source reconciliation"
+      ],
+      "decision_id": "D006",
+      "id": "source_access_multiple_report_share",
+      "name": "Publications counted in multiple access types",
+      "meaning": "Share of selected publications counted in more than one selected source access category.",
+      "sql_query": "source_access_quality",
+      "numerator": {
+        "query": "source_access_quality",
+        "column": "multiple_access",
+        "meaning": "Publications counted in multiple access types"
+      },
+      "denominator": {
+        "query": "source_access_quality",
+        "column": "publications",
+        "meaning": "Distinct selected scholarly publications"
+      }
+    },
+    {
+      "version": "1.0.1",
+      "counting_unit": "distinct scholarly publication",
+      "source_fields": [
+        "publication_key",
+        "access_raw / access_bit",
+        "institution_key",
+        "repository",
+        "publication_type",
+        "year"
+      ],
+      "rules": [
+        "matching.theme3-publications-v9",
+        "source-access-filter-v1"
+      ],
+      "missing_values": "Unknown is the absent/unmapped source publication-access field. Do not infer Closed or Hybrid. Empty denominators produce null.",
+      "scope": "Selected publication cohort; access breakdown includes only checked source labels. Overall PDF measures retain all selected records of cohort publications.",
+      "limitations": [
+        "Cross-institution and within-institution groups can overlap; do not add their percentages."
+      ],
+      "owner": "Theme 3 product owner; named metric steward not yet assigned",
+      "effective_from": "2026-12-16",
+      "decision_status": "confirmed",
+      "validation": [
+        "Distinct publication/access pair identity",
+        "Same-access repeats collapse across and within institutions",
+        "Cross/within flags may overlap",
+        "SQL/client/source reconciliation"
+      ],
+      "decision_id": "D006",
+      "id": "source_access_cross_institution_share",
+      "name": "Different access reports across institutions",
+      "meaning": "Share of selected publications whose selected access-type sets differ between selected institutions.",
+      "sql_query": "source_access_quality",
+      "numerator": {
+        "query": "source_access_quality",
+        "column": "cross_institution",
+        "meaning": "Different access reports across institutions"
+      },
+      "denominator": {
+        "query": "source_access_quality",
+        "column": "publications",
+        "meaning": "Distinct selected scholarly publications"
+      }
+    },
+    {
+      "version": "1.0.1",
+      "counting_unit": "distinct scholarly publication",
+      "source_fields": [
+        "publication_key",
+        "access_raw / access_bit",
+        "institution_key",
+        "repository",
+        "publication_type",
+        "year"
+      ],
+      "rules": [
+        "matching.theme3-publications-v9",
+        "source-access-filter-v1"
+      ],
+      "missing_values": "Unknown is the absent/unmapped source publication-access field. Do not infer Closed or Hybrid. Empty denominators produce null.",
+      "scope": "Selected publication cohort; access breakdown includes only checked source labels. Overall PDF measures retain all selected records of cohort publications.",
+      "limitations": [
+        "Cross-institution and within-institution groups can overlap; do not add their percentages."
+      ],
+      "owner": "Theme 3 product owner; named metric steward not yet assigned",
+      "effective_from": "2026-12-16",
+      "decision_status": "confirmed",
+      "validation": [
+        "Distinct publication/access pair identity",
+        "Same-access repeats collapse across and within institutions",
+        "Cross/within flags may overlap",
+        "SQL/client/source reconciliation"
+      ],
+      "decision_id": "D006",
+      "id": "source_access_within_institution_share",
+      "name": "Different access reports within an institution",
+      "meaning": "Share of selected publications with multiple selected access types within at least one institution.",
+      "sql_query": "source_access_quality",
+      "numerator": {
+        "query": "source_access_quality",
+        "column": "within_institution",
+        "meaning": "Different access reports within an institution"
+      },
+      "denominator": {
+        "query": "source_access_quality",
+        "column": "publications",
+        "meaning": "Distinct selected scholarly publications"
+      }
     }
   ],
   "sections": {
@@ -645,6 +827,10 @@
       "multi_repository_pdf_share"
     ],
     "access": [
+      "source_access_distribution",
+      "source_access_multiple_report_share",
+      "source_access_cross_institution_share",
+      "source_access_within_institution_share",
       "file_access_distribution",
       "pdf_licence_distribution"
     ],

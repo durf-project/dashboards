@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "decisions": [
     {
       "id": "D001",
@@ -65,6 +65,25 @@
       "evidence": "ok, let\u2019s do that; and it should then be added to git too",
       "applies_to": [
         "governance architecture"
+      ]
+    },
+    {
+      "id": "D006",
+      "date": "2026-12-16",
+      "status": "confirmed",
+      "agreed_by": "User, explicit conversation instructions and clarification",
+      "decision": "Use visible multi-select source access labels. Count each publication-access combination once across all selected institutions, flag different reports across and within institutions, and keep headline publication/PDF totals deduplicated. Access selections choose publication cohorts retaining PDF evidence in their selected records.",
+      "evidence": [
+        "Use the source access labels for now; add Closed/Hybrid when supplied.",
+        "Apply it to access-type counts; keep overall publication/PDF totals deduplicated (recommended).",
+        "Do not count the same record twice for the same access type across or within organisations."
+      ],
+      "applies_to": [
+        "source_access_distribution",
+        "source_access_multiple_report_share",
+        "source_access_cross_institution_share",
+        "source_access_within_institution_share",
+        "source access filter"
       ]
     }
   ]

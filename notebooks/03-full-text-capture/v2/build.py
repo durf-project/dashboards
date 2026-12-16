@@ -80,7 +80,7 @@ def main():
   cases=[('all_sources',"year BETWEEN 2021 AND 2025"),('durf_partners',"year BETWEEN 2021 AND 2025 AND repository IN ("+','.join(literal(r) for r,_,_,p in rules if p)+')')]
   for case,where in cases:
    for name,item in definitions.items():
-    q=item['sql'].replace('$WHERE',where);(run/'reports'/(case+'-'+name+'.sql')).write_text(q);dump(run/'reports'/(case+'-'+name+'.json'),result(c,q))
+    q=item['sql'].replace('$WHERE',where).replace('$ACCESS_TYPES','0,1,2,4,8');(run/'reports'/(case+'-'+name+'.sql')).write_text(q);dump(run/'reports'/(case+'-'+name+'.json'),result(c,q))
   coverage=[]
   for p in partners['partners']:
    supplied=[ri[r] for r in p['repositories'] if r in ri];coverage.append({**p,'repository_ids':supplied,'state':'represented' if supplied else p['expected']})

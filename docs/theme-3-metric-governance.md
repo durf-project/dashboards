@@ -49,3 +49,9 @@ python3 notebooks/03-full-text-capture/v2/governance.py compare \
 ```
 
 This also writes a Markdown comparison. Snapshot 740's current all-source baseline remains 268,873 publications, 180,527 with PDF evidence and 88,346 without.
+
+## Source access selections — 16 December 2026
+
+D006 records the user's source-label and overlap-count decisions. Register 1.1.1 adds four source-access metrics; ruleset 2.1.1 adds the publication-cohort filter. Each publication/access pair counts once across the selected institutions. Identical reports collapse, while different access types count separately only in the access breakdown. Headline totals remain distinct publications. Cross-institution differences compare each institution's set of selected access labels; within-institution differences detect multiple selected labels in an institution. Both percentages use distinct selected publications and can overlap. The `source-access-filter.json` file is included in the semantic rule lock.
+
+The filter selects a whole publication if any selected source report matches, preserving its other selected records for PDF evidence. Checkbox choices and embeds/SQL/calculation exports retain that selection. Raw source audit queries and deliberate repeated-report fixtures verify the implementation independently. Missing/unknown access is never inferred to mean Closed; Hybrid is not synthesized from conflicting reports. The source chart and the attached-PDF chart are distinct dimensions.
