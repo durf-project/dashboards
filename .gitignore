@@ -42,3 +42,4 @@ notebooks/03-full-text-capture/data/latest-publishers.json
 # Theme 3 governed snapshots and build ledgers remain local; compact reports are tracked.
 notebooks/03-full-text-capture/data/requirements-v2/
 notebooks/03-full-text-capture/v2/node_modules/
+notebooks/02-metadata-quality/probe/.cache/

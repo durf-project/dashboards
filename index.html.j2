@@ -25,6 +25,12 @@
     .nb-card__desc { color: var(--muted-foreground); font-size: .875rem; line-height: 1.45; flex: 1; margin: 0 0 1rem; }
     .nb-card__image { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--border); }
     .nb-card .button { align-self: flex-start; }
+    .section-title { font-size: 1.25rem; margin: 2rem 0 1rem; }
+    .section-title:first-child { margin-top: 1.5rem; }
+    .section-intro { color: var(--muted-foreground); margin: -.5rem 0 1rem; max-width: var(--reading-width); }
+    .nb-card__theme { margin: 0 0 .5rem; }
+    .nb-card .actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+    .nb-card .actions a:not(.button) { font-size: .875rem; }
     .durf-page-head .intro { max-width: var(--reading-width); color: var(--muted-foreground); margin: .75rem 0 0; }
   </style>
 </head>
@@ -32,11 +38,12 @@
   <header class="durf-page-head compact">
     <div class="durf-shell">
       <h1>DURF Dashboards</h1>
-      <p class="intro">Progress monitoring for the six DURF project themes, tracked against the <a href="https://github.com/durf-project/durf-gantt">project roadmap</a>.</p>
+      <p class="intro">Progress monitoring for the six DURF project themes, tracked against the <a href="https://github.com/durf-project/durf-gantt">project roadmap</a>, and <a href="#tools">tools</a> that help reach the theme goals.</p>
     </div>
   </header>
 
   <main class="durf-shell">
+    <h2 class="section-title" id="dashboards">Dashboards</h2>
     <div class="grid">
       {% for notebook in notebooks %}
       {% set fallback = notebook.colour or 'var(--chart-none)' %}
@@ -57,6 +64,27 @@
       </div>
       {% endfor %}
     </div>
+
+    {% if tools %}
+    <h2 class="section-title" id="tools">Tools</h2>
+    <p class="section-intro">Tools for repository and CRIS teams that help reach the theme goals. The colour shows the theme a tool is meant for.</p>
+    <div class="grid">
+      {% for tool in tools %}
+      <div class="durf-card nb-card" data-theme-n="{{ tool.theme }}" style="--card-colour: var(--durf-theme-{{ tool.theme }});">
+        <div class="nb-card__bar"></div>
+        <div class="nb-card__body">
+          <p class="nb-card__title">{{ tool.title }}</p>
+          <p class="nb-card__theme"><span class="durf-tag" data-theme-n="{{ tool.theme }}">Theme {{ tool.theme }}</span></p>
+          <p class="nb-card__desc">{{ tool.description }}</p>
+          <div class="actions">
+            <a href="{{ tool.url }}" class="button outline small">Open tool</a>
+            {% if tool.source %}<a href="{{ tool.source }}">Source</a>{% endif %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
   </main>
 
   <footer class="durf-footer">

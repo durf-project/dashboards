@@ -148,6 +148,14 @@ def _export(folder: Path, output_dir: Path) -> List[dict]:
     return notebook_data
 
 
+def _load_tools(path: Path = Path("tools.json")) -> List[dict]:
+    """Tools listed under "Tools" on the index page (tools.json: title, theme, description, url, source)."""
+    if not path.exists():
+        return []
+    with open(path) as f:
+        return json.load(f)
+
+
 def _generate_index(output_dir: Path, template_file: Path, notebooks_data: List[dict]) -> None:
     logger.info("Generating index.html")
     env = jinja2.Environment(
@@ -155,7 +163,7 @@ def _generate_index(output_dir: Path, template_file: Path, notebooks_data: List[
         autoescape=jinja2.select_autoescape(["html", "xml"]),
     )
     template = env.get_template(template_file.name)
-    rendered_html = template.render(notebooks=notebooks_data)
+    rendered_html = template.render(notebooks=notebooks_data, tools=_load_tools())
     (output_dir / "index.html").write_text(rendered_html)
     logger.info(f"Wrote {output_dir / 'index.html'}")
 
