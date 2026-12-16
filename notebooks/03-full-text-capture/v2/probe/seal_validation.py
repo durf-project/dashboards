@@ -11,7 +11,7 @@ def sha(p):
 manifest=json.loads((run/'manifest.json').read_text());assert manifest['status']=='complete'
 assert all(c['passed'] for c in manifest['checks'])
 assert all(c['passed'] for c in manifest['source_integrity_checks'])
-reports={name:json.loads((out/name).read_text()) for name in ['verification.json','client-sql-verification.json','ui-verification.json','governance-verification.json','source-access-verification.json']}
+reports={name:json.loads((out/name).read_text()) for name in ['verification.json','client-sql-verification.json','ui-verification.json','governance-verification.json','source-access-verification.json','detail-embed-publisher.json','detail-embed-licences.json','detail-embed-taverne.json']}
 assert all(c['passed'] for c in reports.values())
 for name,expected in manifest['code_hashes'].items():
  p=root/'v2'/name

@@ -7,14 +7,14 @@
  function matches(r,s){return s.repositories.has(r[1])&&s.types.has(r[3])&&(r[2]===null?s.unknownYear:r[2]>=s.from&&r[2]<=s.to);}
  function evaluate(rows,data){
   const pubs=new Map();let records=0,noDoiRecords=0;
-  for(const r of rows){records+=r[6];noDoiRecords+=r[7];if(r[0]===null)continue;const p=pubs.get(r[0])||{id:r[0],flags:0,fileBits:0,licenceBits:0,records:0,publisher:-1,publisherError:false};p.flags|=r[5];p.fileBits|=r[9];p.licenceBits|=r[10];p.records+=r[6];if(r[8]===-2)p.publisherError=true;else if(r[8]>=0){if(p.publisher>=0&&p.publisher!==r[8])p.publisherError=true;else p.publisher=r[8];}pubs.set(r[0],p);}
-  const t={pubs,total:pubs.size,records,noDoiRecords,pdf:0,missing:0,other:0,legacyTaverne:0,markedPdf:0,openTavernePdf:0,duplicates:0,excessRecords:0,pdfOutside:0,copies:[0,0,0],fileAccess:new Map(),licences:new Map(),publisherMissing:0,publisherErrors:0,publishers:[]};const publishers=new Map();
+  for(const r of rows){records+=r[6];noDoiRecords+=r[7];if(r[0]===null)continue;const p=pubs.get(r[0])||{id:r[0],flags:0,fileBits:0,licenceBits:0,records:0,publisher:-1,publisherError:false,accessTypes:new Set()};p.accessTypes.add(r[4]);p.flags|=r[5];p.fileBits|=r[9];p.licenceBits|=r[10];p.records+=r[6];if(r[8]===-2)p.publisherError=true;else if(r[8]>=0){if(p.publisher>=0&&p.publisher!==r[8])p.publisherError=true;else p.publisher=r[8];}pubs.set(r[0],p);}
+  const t={pubs,total:pubs.size,records,noDoiRecords,pdf:0,missing:0,other:0,legacyTaverne:0,markedPdf:0,openTavernePdf:0,duplicates:0,excessRecords:0,pdfOutside:0,copies:[0,0,0],pdfCopies:[0,0,0],fileAccess:new Map(),licences:new Map(),publisherMissing:0,publisherErrors:0,publishers:[]};const publishers=new Map();
   for(const p of pubs.values()){
    const pdf=!!(p.flags&1),e=data.entities[p.id];if(!e)throw Error('Missing publication identity '+p.id);if(pdf!==!!p.fileBits)throw Error('PDF proxy/file-evidence bridge mismatch for publication '+p.id);
    if(pdf)t.pdf++;else t.missing++;if((p.flags&2)&&!e[1])t.other++;if(p.flags&64)t.legacyTaverne++;if(p.flags&2048)t.markedPdf++;if(p.flags&4096)t.openTavernePdf++;
-   if(p.records>1)t.duplicates++;t.excessRecords+=Math.max(0,p.records-1);t.copies[Math.min(e[0],2)]++;if(!pdf&&e[0]>0)t.pdfOutside++;
+   if(p.records>1)t.duplicates++;t.excessRecords+=Math.max(0,p.records-1);t.copies[Math.min(e[0],2)]++;if(pdf){if(!e[0])throw Error('Selected PDF has no partner repository location');t.pdfCopies[Math.min(e[0],2)]++;}if(!pdf&&e[0]>0)t.pdfOutside++;
    t.fileAccess.set(p.fileBits,(t.fileAccess.get(p.fileBits)||0)+1);if(pdf)t.licences.set(p.licenceBits,(t.licences.get(p.licenceBits)||0)+1);
-   if(p.publisherError){t.publisherErrors++;continue;}if(p.publisher<0){t.publisherMissing++;continue;}const a=publishers.get(p.publisher)||{id:p.publisher,key:data.publishers[p.publisher][0],name:data.publishers[p.publisher][1],total:0,missing:0};a.total++;if(!pdf)a.missing++;publishers.set(p.publisher,a);
+   if(p.publisherError){t.publisherErrors++;continue;}if(p.publisher<0){t.publisherMissing++;continue;}const a=publishers.get(p.publisher)||{id:p.publisher,key:data.publishers[p.publisher][0],name:data.publishers[p.publisher][1],total:0,missing:0,accessCounts:{0:0,1:0,2:0,4:0,8:0}};for(const bit of p.accessTypes)a.accessCounts[bit]++;a.total++;if(!pdf)a.missing++;publishers.set(p.publisher,a);
   }
   t.publishers=[...publishers.values()].sort((a,b)=>b.missing-a.missing||b.total-a.total||a.key.localeCompare(b.key));
   if(t.openTavernePdf>t.markedPdf||t.markedPdf>t.pdf)throw Error('Taverne subset invariant failed');return t;

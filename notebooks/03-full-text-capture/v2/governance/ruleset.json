@@ -1,6 +1,6 @@
 {
   "id": "theme3.analysis",
-  "version": "2.1.1",
+  "version": "2.3.0",
   "register_version": "1.0.0",
   "matching_definition": "theme3-publications-v9",
   "pdf_proxy_version": "institutional-pdf.proxy-v1",
@@ -16,5 +16,7 @@
   },
   "source_snapshot": "Bound by the run manifest, independently of this ruleset.",
   "approval": "Per-metric decision status; unresolved Taverne definitions remain provisional.",
-  "source_access_filter_version": "1.0.0"
+  "source_access_filter_version": "1.0.0",
+  "reporting_universe": "DURF partner repositories only; non-partner records and PDF locations do not contribute",
+  "universe_decision": "D007"
 }

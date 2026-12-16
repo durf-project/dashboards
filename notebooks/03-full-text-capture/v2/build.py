@@ -25,7 +25,7 @@ def main():
   dump(run/('manifest-before-'+stamp+'.json'),old_manifest)
  for sub in ['sql','reports','inputs/'+stamp]:(run/sub).mkdir(parents=True,exist_ok=True)
  manifest={'runtime':{'python':sys.version,'duckdb':duckdb.__version__},'git_revision_at_build':__import__('subprocess').check_output(['git','rev-parse','HEAD'],cwd=REPO,text=True).strip(),'git_working_tree_status':__import__('subprocess').check_output(['git','status','--porcelain'],cwd=REPO,text=True).splitlines(),'status':'running','run_id':run.name,'build_attempt_id':stamp,'code_snapshot':'inputs/'+stamp,'dashboard_version':'2.0','source_snapshot_id':parent_manifest['source_snapshot_id'],'source_run':parent.name,'source_extracted_at':parent_manifest['extracted_at'],'source_harvest_month_reported':parent_manifest.get('source_harvest_month_reported','April 2026 (proposal; not independently verified)' if parent_manifest['source_snapshot_id']==740 else 'not supplied'),'matching_definition':'theme3-publications-v9','file_evidence_definition':policy['version'],'parent_database':str(parent/'metrics.duckdb'),'parent_database_sha256':sha(parent/'metrics.duckdb'),'stages':[],'checks':[],'code_hashes':{}}
- for path in [HERE/'build.py',HERE/'make_registry.py',HERE/'stages.sql',HERE/'policy.json',HERE/'partners.json',HERE/'model.js',HERE/'app.js',HERE/'template.html',HERE/'layout.css',ROOT/'STORYBOARD-v2.0.md',ROOT/'probe/ducklake_queries.py',REPO/'docs/theme-3-v2-data-setup.md',REPO/'docs/theme-3-v2-requirements-traceability.md',HERE/'governance.py',*sorted((HERE/'governance').glob('*.json'))]:
+ for path in [HERE/'build.py',HERE/'make_registry.py',HERE/'stages.sql',HERE/'policy.json',HERE/'partners.json',HERE/'model.js',HERE/'app.js',HERE/'template.html',HERE/'layout.css',HERE/'panels.js',ROOT/'STORYBOARD-v2.0.md',ROOT/'probe/ducklake_queries.py',REPO/'docs/theme-3-v2-data-setup.md',REPO/'docs/theme-3-v2-requirements-traceability.md',HERE/'governance.py',*sorted((HERE/'governance').glob('*.json'))]:
   if path.exists():manifest['code_hashes'][path.name]=sha(path);(run/'inputs'/stamp/path.name).write_bytes(path.read_bytes())
  dump(run/'manifest.json',manifest)
  c=duckdb.connect(str(run/'metrics.duckdb'));c.execute("SET memory_limit='2GB'");c.execute('SET threads=4');attach='ATTACH '+literal(parent/'metrics.duckdb')+' AS baseline (READ_ONLY);';c.execute(attach);(run/'open_audit.sql').write_text(attach+'\n-- Open this run\'s metrics.duckdb, then execute the ATTACH above.\n')
@@ -55,16 +55,19 @@ def main():
    'open Taverne is a same-file marked institutional PDF subset':'''SELECT COUNT(*) FROM v2_record_facts WHERE linked_open_taverne_pdf AND (NOT linked_taverne_pdf OR NOT local_pdf)''',
    'profile source-record counts reconcile':'''SELECT abs((SELECT SUM(source_records) FROM v2_memberships)-(SELECT COUNT(DISTINCT record_key) FROM v2_record_facts))''',
    'PDF file access and licensing are never silently zero':'''SELECT COUNT(*) FROM v2_record_facts WHERE local_pdf AND (pdf_access_bits=0 OR pdf_licence_bits=0)''',
-   'file cube preserves every eligible PDF entry':'''SELECT abs((SELECT SUM(file_entries) FROM v2_file_cube)-(SELECT COUNT(DISTINCT file_entry_key) FROM v2_file_facts WHERE eligible_pdf))''',
+   'file cube preserves every eligible PDF entry':'''SELECT abs((SELECT SUM(file_entries) FROM v2_file_cube)-(SELECT COUNT(DISTINCT f.file_entry_key) FROM v2_file_facts f JOIN v2_record_facts r USING(record_key) WHERE f.eligible_pdf))''',
    'v1 matching remains unchanged':'''SELECT COUNT(*) FROM v2_record_facts v JOIN baseline.publication_memberships b USING(record_key) WHERE v.publication_key<>b.publication_key''',
   }
+  checks['only DURF partner records enter reporting facts']="SELECT COUNT(*) FROM v2_record_facts r JOIN v2_institution_rules h USING(repository) WHERE NOT h.durf_partner"
   for name,q in checks.items():
    violations=c.execute(q).fetchone()[0];manifest['checks'].append({'name':name,'sql':q,'violations':violations,'passed':violations==0})
   assert all(q['passed'] for q in manifest['checks']),manifest['checks']
-  repos=[[r,n] for r,n in repo_rows];ri={r:i for i,(r,_) in enumerate(repo_rows)};orgs=c.execute('SELECT institution_key,min(institution_name),bool_or(durf_partner) FROM v2_institution_rules GROUP BY institution_key ORDER BY min(institution_name)').fetchall();oi={r[0]:i for i,r in enumerate(orgs)};types=[r[0] for r in c.execute('SELECT DISTINCT publication_type FROM v2_memberships ORDER BY publication_type').fetchall()];ti={t:i for i,t in enumerate(types)}
+  repo_rows=c.execute('SELECT repository,min(institution) FROM v2_record_facts GROUP BY repository ORDER BY repository').fetchall();active_repos={r for r,_ in repo_rows};rules=[v for v in rules if v[0] in active_repos]
+  repos=[[r,n] for r,n in repo_rows];ri={r:i for i,(r,_) in enumerate(repo_rows)};orgs=c.execute('SELECT institution_key,min(institution_name),bool_or(durf_partner) FROM v2_institution_rules WHERE durf_partner GROUP BY institution_key ORDER BY min(institution_name)').fetchall();oi={r[0]:i for i,r in enumerate(orgs)};types=[r[0] for r in c.execute('SELECT DISTINCT publication_type FROM v2_memberships ORDER BY publication_type').fetchall()];ti={t:i for i,t in enumerate(types)}
   pubs=c.execute("SELECT publisher_group,CASE WHEN bool_or(mapping_basis='exact parent alias') THEN publisher_group ELSE min(publisher_raw) END display FROM baseline.publisher_records WHERE publisher_status='valid' GROUP BY publisher_group ORDER BY publisher_group").fetchall();pi={r[0]:i for i,r in enumerate(pubs)}
   # Keep the existing dense publication IDs. Do not copy raw metadata into a second dataset.
-  entities=[[r[1],int(r[2])] for r in c.execute('SELECT publication_id,pdf_repositories,any_pdf_anywhere FROM baseline.publication_summary ORDER BY publication_id').fetchall()]
+  entities=[[0,0] for _ in range(c.execute('SELECT max(publication_id)+1 FROM baseline.publication_summary').fetchone()[0])]
+  for pid,locations,any_pdf in c.execute('SELECT publication_id,pdf_repositories,any_pdf_anywhere FROM v2_partner_publication_evidence').fetchall():entities[pid]=[locations,int(any_pdf)]
   memberships=[[p,ri[r],y,ti[t],a,f,n,nd,pi[g] if status=='valid' else -2 if status=='multiple_publishers' else -1,access,lic] for p,r,y,t,a,f,n,nd,g,status,access,lic in c.execute('SELECT publication_id,repository,year,publication_type,access_bit,flags,source_records,no_doi_records,publisher_group,publisher_status,pdf_access_bits,pdf_licence_bits FROM v2_memberships ORDER BY publication_id,repository,year,publication_type').fetchall()]
   cube=[[p,ri[r],y,ti[t],a,l,v,n,codes] for p,r,y,t,a,l,v,n,codes in c.execute('SELECT * FROM v2_file_cube ORDER BY repository,year,publication_type,file_access_bit,licence_bits,reported_file_version').fetchall()]
   definitions=registry();dump(HERE/'metric-definitions.json',definitions)
@@ -77,7 +80,7 @@ def main():
   for name,sql in stage_sql.items():
    body=re.sub(r'^CREATE (?:VIEW|TABLE) '+name+r' AS\s*','',sql).rstrip(';');body=re.sub(r'\binput_files\b','files',body);prefix+=',\n'+name+' AS (\n'+body+'\n)'
   (HERE/'governance/reference-baseline-sql.sql').write_text('-- Inspectable reference for matching and PDF rules at this retained source snapshot.\n'+prefix+'\nSELECT * FROM v2_memberships LIMIT 0;\n')
-  cases=[('all_sources',"year BETWEEN 2021 AND 2025"),('durf_partners',"year BETWEEN 2021 AND 2025 AND repository IN ("+','.join(literal(r) for r,_,_,p in rules if p)+')')]
+  cases=[('durf_partners',"year BETWEEN 2021 AND 2025 AND repository IN ("+','.join(literal(r) for r,_,_,p in rules if p)+')')]
   for case,where in cases:
    for name,item in definitions.items():
     q=item['sql'].replace('$WHERE',where).replace('$ACCESS_TYPES','0,1,2,4,8');(run/'reports'/(case+'-'+name+'.sql')).write_text(q);dump(run/'reports'/(case+'-'+name+'.json'),result(c,q))
@@ -92,7 +95,7 @@ def main():
   data={'schema_version':5,'governance':{**governed,'ledger':manifest['governance']},'definition':policy['version'],'release':{'version':'2.0','status':'local candidate','date':'2026-12-16'},'policy':{k:v for k,v in policy.items() if k not in ['source_snapshot_id','source_run','source_harvest_month']},'meta':manifest,'repositories':repos,'organisations':orgs,'repo_organisation':[oi[k] for _,k,_,_ in rules],'partner_repositories':[ri[r] for r,_,_,p in rules if p],'partner_coverage':coverage,'types':types,'publishers':pubs,'entities':entities,'memberships':memberships,'file_cube':cube,'metrics':definitions,'ducklake_prefix':prefix,'stage_sql':stage_sql}
   raw=json.dumps(data,separators=(',',':'),ensure_ascii=False,default=str).encode();packed=gzip.compress(raw,mtime=0);(run/'dashboard.json.gz').write_bytes(packed)
   if (HERE/'template.html').exists():
-   html=(HERE/'template.html').read_text().replace('__LAYOUT_CSS__',(HERE/'layout.css').read_text()).replace('__DASHBOARD_GZIP__',base64.b64encode(packed).decode()).replace('__MODEL_JS__',(HERE/'model.js').read_text()).replace('__APP_JS__',(HERE/'app.js').read_text());assert '__DASHBOARD_' not in html
+   html=(HERE/'template.html').read_text().replace('__LAYOUT_CSS__',(HERE/'layout.css').read_text()).replace('__DASHBOARD_GZIP__',base64.b64encode(packed).decode()).replace('__MODEL_JS__',(HERE/'model.js').read_text()).replace('__PANELS_JS__',(HERE/'panels.js').read_text()).replace('__APP_JS__',(HERE/'app.js').read_text());assert '__DASHBOARD_' not in html
    (ROOT/'static-v2.0.html').write_text(html);(run/'dashboard.html').write_text(html);manifest['html_sha256']=sha(ROOT/'static-v2.0.html');dump(run/'manifest.json',manifest)
    standalone=html;design=REPO.parent/'durf-design-system'
    for name in ['lib/oat.min.css','durf.css']:standalone=standalone.replace('<link rel="stylesheet" href="https://durf-project.github.io/durf-design-system/'+name+'">','<style>'+(design/name).read_text()+'</style>')

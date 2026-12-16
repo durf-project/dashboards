@@ -106,3 +106,15 @@ Chart and takeaway content occupies the wider left side of each panel, with expl
 The sidebar now uses visible checkbox lists for institutions, publication types and supplied source access labels. Source presets use radio choices; year controls remain unchanged. PDF-access and Taverne sidebar controls have been removed. Missing Closed/Hybrid labels are not invented.
 
 Access selections retain whole matched publications and their records in the other active filters. The new source-access breakdown deduplicates publication/access pairs; repeated reports of the same access type do not add counts. Percentages of distinct publications appearing in multiple categories, differing across institutions, or having multiple reports within an institution are retained separately. The cross/within groups may overlap; primary publication and PDF totals stay deduplicated. New ruleset 2.1.1 and register 1.1.1 retain the previous semantic locks. Independent raw-field references and six deliberately repeated-report fixtures check this behavior.
+
+## Partner-only reporting and panel interactions — 16 December 2026
+
+D007 supersedes the earlier all-source preset described above: the current dashboard has no source-selection control and uses only partner records. `v2_partner_publication_evidence` materializes partner-only all-snapshot PDF location/supporting-file evidence; `v2_record_facts` enforces the partner universe. The original master snapshot remains read-only. Main counts stay 230,901 publications and 154,395 with PDF evidence. The revised redundancy scope gives 10,268 publications in two or more partner endpoints and 65 with PDF evidence outside the selected partner records/year/type. This is a declared scope change, not new source data.
+
+Main-chart actions sit above the chart. Expanded tables and methods have specific SQL and embed controls. Table embeds retain their selected institution/publisher/year context. The divider between the chart and its details is adjustable by pointer and keyboard; opening a view automatically gives it reading room and reveals the resize cue.
+
+## PDF-bearing redundancy and publisher access detail · 16 December 2026
+
+D008 keeps the overview PDF cohort unchanged and uses it as the redundancy denominator: 154,395 publications, split into 144,127 at one partner endpoint and 10,268 at two or more. No-PDF publications are excluded from this view. The chart, institution/year tables, SQL, metric register and downloadable calculation audit use this same PDF-bearing cohort. Locations still span the retained partner snapshot. See multi_repository_pdf_share 3.0.0, register 1.3.0, ruleset 2.3.0 and docs/theme-3-copy-access-redundancy-audit.md. Snapshot 740 and matching v9 are unchanged.
+
+Publisher detail includes source Access status counts and publisher-total shares. Source publication access and attached-file access remain separate. Different source labels can overlap; identical reports are counted once. Main section 03 is labelled Access status.

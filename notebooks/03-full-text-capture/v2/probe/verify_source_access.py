@@ -3,7 +3,7 @@ from pathlib import Path
 import sys,json,duckdb,hashlib
 root=Path(__file__).resolve().parents[2];run=Path(json.loads((root/'data/requirements-v2/latest.json').read_text())['path']);m=json.loads((run/'manifest.json').read_text());c=duckdb.connect(m['parent_database'],read_only=True);out=run/'verification';refs=[]
 partners=json.loads((root/'v2/partners.json').read_text());repos=[r for p in partners['partners'] for r in p['repositories']];quote=lambda s:"'"+s.replace("'","''")+"'"
-for scope in ['all_sources','durf_partners']:
+for scope in ['durf_partners']:
  for access in [[0,1,2,4,8],[1],[0],[1,8],[]]:
   name=scope+'-'+('_'.join(map(str,access)) or 'none');condition='year BETWEEN 2021 AND 2025'+(' AND repository IN ('+','.join(map(quote,repos))+')' if scope=='durf_partners' else '')
   codes=','.join(map(str,access)) or 'NULL'

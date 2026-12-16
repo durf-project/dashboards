@@ -20,18 +20,21 @@ def main():
  (out/'source-checksums.json').write_text(json.dumps(checks,indent=2)+'\n');assert all(e['passed'] for e in checks),'Retained source/checksum mismatch; inspect source-checksums.json'
  partner=[r[0] for r in c.execute('SELECT repository FROM v2_institution_rules WHERE durf_partner').fetchall()];quote=lambda s:"'"+s.replace("'","''")+"'"
  cases=[('all_sources',"year BETWEEN 2021 AND 2025"),('durf_partners',"year BETWEEN 2021 AND 2025 AND repository IN ("+','.join(map(quote,partner))+')'),('amsterdam_umc',"year BETWEEN 2021 AND 2025 AND repository IN ('pure.amsterdamumc.nl','research.vumc.nl')"),('vu_2021',"year=2021 AND repository='research.vu.nl'"),('journal_2025',"year=2025 AND publication_type='Journal article'"),('unknown_years',"year IS NULL"),('empty','FALSE')]
+ allowed='repository IN ('+','.join(map(quote,partner))+')';cases=[(name,'('+where+') AND '+allowed) for name,where in cases if name!='all_sources']
  refs=[]
  for name,where in cases:
   # This reference does not read any v2 evidence facts or flags.
-  prefix='''WITH scope_records AS (SELECT * FROM baseline.publication_memberships WHERE '''+where+'''), raw_evidence AS (
+  prefix='''WITH partner_locations AS (SELECT publication_key,COUNT(DISTINCT repository) FILTER(WHERE local_pdf) locations FROM baseline.publication_memberships WHERE '''+allowed+''' GROUP BY publication_key), scope_records AS (SELECT * FROM baseline.publication_memberships WHERE '''+where+'''), raw_evidence AS (
  SELECT m.record_key,coalesce(bit_or(CASE f.file_access WHEN 'http://purl.org/coar/access_right/c_abf2' THEN 1 WHEN 'http://purl.org/coar/access_right/c_f1cf' THEN 4 WHEN 'http://purl.org/coar/access_right/c_16ec' THEN 8 WHEN 'http://purl.org/coar/access_right/c_14cb' THEN 64 ELSE CASE WHEN nullif(trim(f.file_access),'') IS NULL THEN 16 WHEN lower(trim(f.file_access)) IN ('closed','closed access','info:eu-repo/semantics/closedaccess') THEN 2 ELSE 32 END END) FILTER(WHERE f.hosting='Institutional' AND f.format='PDF' AND f.uri IS NOT NULL),0) access_bits,
  coalesce(bool_or(f.hosting='Institutional' AND f.format='PDF' AND f.uri IS NOT NULL AND EXISTS (SELECT 1 FROM json_each(f.file_licences) l WHERE lower(trim(json_extract_string(l.value,'$."#text"')))='taverne')),false) marked,
  coalesce(bool_or(f.hosting='Institutional' AND f.format='PDF' AND f.uri IS NOT NULL AND f.file_access='http://purl.org/coar/access_right/c_abf2' AND EXISTS (SELECT 1 FROM json_each(f.file_licences) l WHERE lower(trim(json_extract_string(l.value,'$."#text"')))='taverne')),false) opened
  FROM scope_records m LEFT JOIN baseline.input_files f USING(record_key) GROUP BY m.record_key
 ), pubs AS (
- SELECT m.publication_key,bool_or(m.local_pdf) pdf,bit_or(e.access_bits) access_bits,bool_or(e.marked) marked,bool_or(e.opened) opened,max(m.pdf_repositories) locations FROM scope_records m JOIN raw_evidence e USING(record_key) GROUP BY m.publication_key
+ SELECT m.publication_key,bool_or(m.local_pdf) pdf,bit_or(e.access_bits) access_bits,bool_or(e.marked) marked,bool_or(e.opened) opened,max(l.locations) locations FROM scope_records m JOIN raw_evidence e USING(record_key) JOIN partner_locations l USING(publication_key) GROUP BY m.publication_key
 )'''
   queries={'overview':prefix+''' SELECT COUNT(DISTINCT publication_key) total,COUNT(DISTINCT publication_key) FILTER(WHERE pdf) pdf,COUNT(DISTINCT publication_key) FILTER(WHERE marked) marked,COUNT(DISTINCT publication_key) FILTER(WHERE opened) opened,COUNT(DISTINCT publication_key) FILTER(WHERE NOT pdf AND locations>0) outside FROM pubs''','access':prefix+' SELECT access_bits,COUNT(DISTINCT publication_key) publications FROM pubs GROUP BY access_bits ORDER BY access_bits','entries':'''WITH scope_records AS (SELECT * FROM baseline.publication_memberships WHERE '''+where+''') SELECT COUNT(DISTINCT (f.record_key,f.file_ordinal)) entries FROM baseline.input_files f JOIN scope_records r USING(record_key) WHERE hosting='Institutional' AND format='PDF' AND uri IS NOT NULL'''}
+  queries['redundancy']=prefix+" SELECT CASE WHEN locations=1 THEN '1' ELSE '2+' END pdf_locations,COUNT(DISTINCT publication_key) publications FROM pubs WHERE pdf GROUP BY ALL ORDER BY pdf_locations"
+  queries['taverne_institution_years']=prefix+" , annual AS (SELECT i.institution_key,m.year,m.publication_key,bool_or(e.opened) opened FROM scope_records m JOIN raw_evidence e USING(record_key) JOIN v2_institution_rules i USING(repository) GROUP BY i.institution_key,m.year,m.publication_key) SELECT institution_key,year,COUNT(DISTINCT publication_key) publications,COUNT(DISTINCT publication_key) FILTER(WHERE opened) open_taverne_pdf FROM annual GROUP BY institution_key,year ORDER BY institution_key,year"
   case={'name':name,'where':where,'results':{}}
   for key,q in queries.items():
    (out/(name+'-'+key+'.sql')).write_text(q+';\n');case['results'][key]=rows(c,q);(out/(name+'-'+key+'.json')).write_text(json.dumps(case['results'][key],indent=2,default=str)+'\n')
@@ -47,7 +50,7 @@ def main():
  f.executemany('INSERT INTO input_files VALUES (?,?,?,?,?,?,?,?)',fixture)
  stages=re.split(r'^-- @stage (\w+)\s*$',(HERE/'stages.sql').read_text(),flags=re.M)
  for name,sql in zip(stages[1::2],stages[2::2]):
-  if name=='v2_record_facts':break
+  if name in ['v2_partner_publication_evidence','v2_record_facts']:break
   f.execute(sql)
  actual={r[0]:r[1:] for r in f.execute('SELECT record_key,pdf_access_bits,linked_taverne_pdf,linked_open_taverne_pdf FROM v2_record_file_facts').fetchall()}
  expected={'1':(5,True,False),'2':(1,True,True),'3':(1,False,False),'4':(0,False,False),'5':(2,False,False),'6':(0,False,False),'7':(16,False,False),'8':(64,False,False)};assert actual==expected,(actual,expected)

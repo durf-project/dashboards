@@ -293,18 +293,27 @@ SELECT r.record_key,
  COUNT(DISTINCT f.file_entry_key) FILTER(WHERE f.eligible_pdf) institutional_pdf_entries
 FROM publication_memberships r LEFT JOIN v2_file_facts f USING(record_key) GROUP BY r.record_key
 ),
+v2_partner_publication_evidence AS (
+SELECT m.publication_key,m.publication_id,
+ COUNT(DISTINCT m.repository) FILTER(WHERE m.local_pdf) pdf_repositories,
+ bool_or(m.any_pdf) any_pdf_anywhere,COUNT(DISTINCT m.record_key) entity_source_records
+FROM publication_memberships m JOIN v2_institution_rules h USING(repository)
+WHERE h.durf_partner GROUP BY m.publication_key,m.publication_id
+),
 v2_record_facts AS (
-SELECT m.*,coalesce(h.institution_key,'repository:'||m.repository) institution_key,
+SELECT m.* EXCLUDE(pdf_repositories,any_pdf_anywhere,institutional_pdf_anywhere,entity_source_records,nonpdf_only,pdf_connection_flag),h.institution_key,
+ p.pdf_repositories,p.any_pdf_anywhere,(p.pdf_repositories>0) institutional_pdf_anywhere,p.entity_source_records,(m.local_other AND NOT p.any_pdf_anywhere) nonpdf_only,(NOT m.local_pdf AND p.pdf_repositories>0) pdf_connection_flag,
  f.pdf_access_bits,f.pdf_licence_bits,f.linked_taverne_pdf,f.linked_open_taverne_pdf,f.institutional_pdf_entries,
  (CASE WHEN m.local_pdf THEN 1 ELSE 0 END)+(CASE WHEN m.local_other THEN 2 ELSE 0 END)
  +(CASE WHEN m.unknown_format THEN 4 ELSE 0 END)+(CASE WHEN m.external_host THEN 8 ELSE 0 END)
  +(CASE WHEN m.unknown_host THEN 16 ELSE 0 END)+(CASE WHEN m.no_file_information THEN 32 ELSE 0 END)
  +(CASE WHEN m.taverne THEN 64 ELSE 0 END)+(CASE WHEN m.format_conflict THEN 128 ELSE 0 END)
  +(CASE WHEN NOT m.doi_usable THEN 256 ELSE 0 END)+(CASE WHEN m.ambiguous_title_year THEN 512 ELSE 0 END)
- +(CASE WHEN m.pdf_connection_flag THEN 1024 ELSE 0 END)
+ +(CASE WHEN NOT m.local_pdf AND p.pdf_repositories>0 THEN 1024 ELSE 0 END)
  +(CASE WHEN f.linked_taverne_pdf THEN 2048 ELSE 0 END)+(CASE WHEN f.linked_open_taverne_pdf THEN 4096 ELSE 0 END) flags
 FROM publisher_memberships m JOIN v2_record_file_facts f USING(record_key)
-LEFT JOIN v2_institution_rules h USING(repository)
+JOIN v2_institution_rules h USING(repository)
+JOIN v2_partner_publication_evidence p USING(publication_key,publication_id) WHERE h.durf_partner
 ),
 v2_memberships AS (
 SELECT publication_key,publication_id,repository,institution_key,year,publication_type,access_bit,flags,

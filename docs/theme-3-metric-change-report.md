@@ -1,22 +1,14 @@
 # Theme 3 data and rule change report
 
-Build: 20261216T114703167874Z. Data snapshot: 740. Ruleset: theme3.analysis 2.1.1.
+Build: 20261216T205223759237Z. Data snapshot: 740. Ruleset: theme3.analysis 2.3.0.
 
 ## Current scope and denominators
 
 | Scope | Metric | Numerator | Denominator | Value | Decision |
 | --- | --- | ---: | ---: | ---: | --- |
-| all_sources | institutional_pdf_coverage | 180,527 | 268,873 | 67.1% | confirmed |
-| all_sources | institutional_pdf_gap | 88,346 | 268,873 | 32.9% | confirmed |
-| all_sources | taverne_marker_share_legacy_pdf | 46,392 | 180,527 | 25.7% | historical |
-| all_sources | taverne_marker_share_pdf | 47,010 | 180,527 | 26.0% | provisional |
-| all_sources | open_taverne_share_pdf | 19,829 | 180,527 | 11.0% | provisional |
-| all_sources | open_taverne_share_all | 19,829 | 268,873 | 7.4% | provisional |
-| all_sources | source_access_multiple_report_share | 25,246 | 268,873 | 9.4% | confirmed |
-| all_sources | source_access_cross_institution_share | 19,024 | 268,873 | 7.1% | confirmed |
-| all_sources | source_access_within_institution_share | 10,678 | 268,873 | 4.0% | confirmed |
 | durf_partners | institutional_pdf_coverage | 154,395 | 230,901 | 66.9% | confirmed |
 | durf_partners | institutional_pdf_gap | 76,506 | 230,901 | 33.1% | confirmed |
+| durf_partners | multi_repository_pdf_share | 10,268 | 154,395 | 6.7% | confirmed |
 | durf_partners | taverne_marker_share_legacy_pdf | 41,453 | 154,395 | 26.8% | historical |
 | durf_partners | taverne_marker_share_pdf | 42,026 | 154,395 | 27.2% | provisional |
 | durf_partners | open_taverne_share_pdf | 16,873 | 154,395 | 10.9% | provisional |
@@ -31,26 +23,16 @@ Data changed: False. Fact rules compatible: True.
 
 | Scope | Metric | Data effect | Rule effect on new data |
 | --- | --- | --- | --- |
-| all_sources | institutional_pdf_coverage | +0.000 percentage points | +0.000 percentage points |
-| all_sources | institutional_pdf_gap | +0.000 percentage points | +0.000 percentage points |
-| all_sources | taverne_marker_share_legacy_pdf | +0.000 percentage points | +0.000 percentage points |
-| all_sources | taverne_marker_share_pdf | +0.000 percentage points | +0.000 percentage points |
-| all_sources | open_taverne_share_all | +0.000 percentage points | +0.000 percentage points |
-| all_sources | open_taverne_share_pdf | +0.000 percentage points | +0.000 percentage points |
-| all_sources | source_access_multiple_report_share | Not comparable / unavailable | Not comparable / unavailable |
-| all_sources | source_access_cross_institution_share | Not comparable / unavailable | Not comparable / unavailable |
-| all_sources | source_access_within_institution_share | Not comparable / unavailable | Not comparable / unavailable |
-
-all_sources coverage added: none; removed: none.
 | durf_partners | institutional_pdf_coverage | +0.000 percentage points | +0.000 percentage points |
 | durf_partners | institutional_pdf_gap | +0.000 percentage points | +0.000 percentage points |
+| durf_partners | multi_repository_pdf_share | +0.000 percentage points | +0.000 percentage points |
 | durf_partners | taverne_marker_share_legacy_pdf | +0.000 percentage points | +0.000 percentage points |
 | durf_partners | taverne_marker_share_pdf | +0.000 percentage points | +0.000 percentage points |
 | durf_partners | open_taverne_share_all | +0.000 percentage points | +0.000 percentage points |
 | durf_partners | open_taverne_share_pdf | +0.000 percentage points | +0.000 percentage points |
-| durf_partners | source_access_multiple_report_share | Not comparable / unavailable | Not comparable / unavailable |
-| durf_partners | source_access_cross_institution_share | Not comparable / unavailable | Not comparable / unavailable |
-| durf_partners | source_access_within_institution_share | Not comparable / unavailable | Not comparable / unavailable |
+| durf_partners | source_access_multiple_report_share | +0.000 percentage points | +0.000 percentage points |
+| durf_partners | source_access_cross_institution_share | +0.000 percentage points | +0.000 percentage points |
+| durf_partners | source_access_within_institution_share | +0.000 percentage points | +0.000 percentage points |
 
 durf_partners coverage added: none; removed: none.
 

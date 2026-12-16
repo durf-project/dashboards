@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "register_version": "1.1.1",
+  "register_version": "1.3.0",
   "date": "2026-12-16",
   "change_policy": "Meaning, numerator, denominator, unit, exclusions, source interpretation or scope changes require a new metric version or distinct metric ID. Presentation-only changes do not. Provisional definitions do not become confirmed through technical tests.",
   "metrics": [
@@ -145,7 +145,7 @@
       "lifecycle": "active"
     },
     {
-      "version": "1.0.0",
+      "version": "3.0.0",
       "counting_unit": "distinct scholarly publication",
       "source_fields": [
         "record_key",
@@ -163,7 +163,7 @@
         "existing-type-exclusions"
       ],
       "missing_values": "Missing PDF evidence does not establish no copy; absent file access is not Closed. Empty denominators produce null, displayed as a dash.",
-      "scope": "Selected publication population; PDF locations span the full retained snapshot.",
+      "scope": "Only publications with PDF evidence in the active selection; count their repository locations across the retained DURF partner snapshot.",
       "limitations": [
         "Incomplete harvest; institutional PDF links are proxies; main-text role, live retrieval and permanent preservation are unverified.",
         "Repository endpoints do not establish independent storage systems or identical file versions."
@@ -171,24 +171,24 @@
       "owner": "Theme 3 product owner; named metric steward not yet assigned",
       "effective_from": "2026-12-16",
       "id": "multi_repository_pdf_share",
-      "name": "PDFs in two or more repositories",
-      "meaning": "Share of selected publications with PDF evidence at two or more endpoints in the full snapshot.",
+      "name": "Repository distribution among publications with a PDF",
+      "meaning": "Share of selected PDF-bearing publications with institutional PDF evidence at two or more DURF partner repository endpoints across the retained snapshot.",
       "sql_query": "redundancy",
       "numerator": {
         "query": "redundancy",
         "column": "publications",
-        "meaning": "Selected publications with two or more full-snapshot PDF locations",
+        "meaning": "Selected PDF-bearing publications with PDF evidence at two or more partner endpoints",
         "match": {
           "pdf_locations": "2+"
         }
       },
       "denominator": {
         "query": "overview",
-        "column": "publications",
-        "meaning": "All selected distinct scholarly publications"
+        "column": "with_pdf",
+        "meaning": "Selected distinct scholarly publications with an institutional PDF observed, identical to the overview PDF cohort"
       },
-      "decision_status": "requirement-derived",
-      "decision_id": "D002",
+      "decision_status": "confirmed",
+      "decision_id": "D008",
       "validation": [
         "SQL/client reconciliation",
         "source-grain checks",

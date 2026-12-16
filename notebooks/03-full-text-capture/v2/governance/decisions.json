@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "1.1.0",
+  "version": "1.2.0",
   "decisions": [
     {
       "id": "D001",
@@ -20,7 +20,7 @@
       "date": "2026-12-15",
       "status": "requirement-derived",
       "agreed_by": null,
-      "decision": "Additional analyses and partner-first scope implement Pascal\u2019s proposal updated 9 December 2026; this is a requirement interpretation, not a separately recorded metric approval.",
+      "decision": "Additional analyses and partner-first scope implement Pascal’s proposal updated 9 December 2026; this is a requirement interpretation, not a separately recorded metric approval.",
       "source": "Theme3_Activity1_Dashboard_proposal_PB_v2_02-10-2026.pdf",
       "applies_to": [
         "multi_repository_pdf_share",
@@ -62,7 +62,7 @@
       "status": "confirmed",
       "agreed_by": "User, explicit conversation instruction",
       "decision": "Implement versioned metric definitions, decision history and automatic comparisons; include the implementation in local Git.",
-      "evidence": "ok, let\u2019s do that; and it should then be added to git too",
+      "evidence": "ok, let’s do that; and it should then be added to git too",
       "applies_to": [
         "governance architecture"
       ]
@@ -84,6 +84,31 @@
         "source_access_cross_institution_share",
         "source_access_within_institution_share",
         "source access filter"
+      ]
+    },
+    {
+      "id": "D007",
+      "date": "2026-12-16",
+      "status": "confirmed",
+      "agreed_by": "User, explicit conversation instruction",
+      "decision": "Remove source selection; all dashboard measures and repository-location counts use DURF partner sources only. Retain the original source snapshot for audit, without counting non-partner records.",
+      "evidence": "remove the source selection filter. it is only for durcf partner sources, the rest of the data is ignored",
+      "applies_to": [
+        "reporting universe",
+        "multi_repository_pdf_share",
+        "source selection"
+      ]
+    },
+    {
+      "id": "D008",
+      "date": "2026-12-16",
+      "status": "confirmed",
+      "agreed_by": "User, explicit conversation instruction",
+      "decision": "Redundancy shows only the same PDF-bearing publications as the overview, split into one partner repository and two or more. Remove no-PDF publications from this chart and denominator; repository location evidence remains across the retained partner snapshot. Overall publication/PDF totals stay unchanged.",
+      "evidence": "the no pdf are totally irrelevant ... within that part are in one repo only and part are in more than 1",
+      "applies_to": [
+        "multi_repository_pdf_share",
+        "redundancy institution/year views"
       ]
     }
   ]

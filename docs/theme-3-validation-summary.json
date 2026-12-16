@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "source_snapshot": 740,
+  "run_id": "20261216T121130027741Z",
+  "build_attempt_id": "20261216T205223759237Z",
+  "validated_at_utc": "2026-12-16T20:54:05.694513+00:00",
+  "dashboard": "notebooks/03-full-text-capture/static-v2.0.html",
+  "dashboard_sha256": "7faf740696c41a8e00e859502ab5a8e26590a672888d63032a2af104508dd542",
+  "storyboard": "notebooks/03-full-text-capture/STORYBOARD-v2.0.md",
+  "storyboard_sha256": "ca3c05a4f413a86d1ef12879c05e2decb563940fe8585a6f398001b1115ff771",
+  "metric_register_version": "1.3.0",
+  "ruleset_version": "2.3.0",
+  "source_integrity_checks": 23,
+  "build_invariants": 8,
+  "independent_source_selections": [
+    "durf_partners",
+    "amsterdam_umc",
+    "vu_2021",
+    "journal_2025",
+    "unknown_years",
+    "empty"
+  ],
+  "client_sql_comparisons": 291,
+  "dom_checks": 40,
+  "governance_checks": 9,
+  "detail_embeds": [
+    "publisher",
+    "licences",
+    "taverne"
+  ],
+  "published_v1_1_artifacts_unchanged": true,
+  "live_source_requeried": false,
+  "browser_opened": false,
+  "source_and_code_hashes": "Retained in the local run manifest and immutable inputs; exact SQL and results in verification/. See v2/README.md to reproduce checks.",
+  "default_pdf_cohort": {
+    "publications": 230901,
+    "with_pdf": 154395,
+    "no_pdf": 76506,
+    "one_partner_repository_among_pdf": 144127,
+    "two_or_more_partner_repositories_among_pdf": 10268
+  }
+}

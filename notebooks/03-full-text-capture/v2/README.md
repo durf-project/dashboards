@@ -48,3 +48,27 @@ node notebooks/03-full-text-capture/v2/probe/test_source_access.mjs
 ```
 
 The raw-field reference covers both source presets and five access selections. Fixtures cover identical repeats, different access labels within/across institutions, identical multi-label sets across institutions and merged AMC/VUmc endpoints.
+
+## Current partner-only scope and detail panels
+
+D007 fixes every reporting view to DURF partners. There is no source preset switch. The curated record-facts view excludes non-partner records and the partner-publication evidence table recalculates all-snapshot locations within partner repositories. Historical master data and the earlier derived run remain retained for audit. Matching identities stay on v9 and the source snapshot stays 740. The partner-only location metric is a declared scope change (metric 2.0.0, ruleset 2.2.0).
+
+Main chart actions appear above the chart. Detail panels have view-specific SQL and embeds; publisher detail SQL preserves its institution/search and publisher-year SQL preserves its local controls. Exact licence-code SQL counts attachment entries. Drag the separator or use arrow keys and Home/End; double-click resets it. Opened disclosures automatically get more reading space.
+
+Additional UI checks before SQL verification/sealing:
+
+    node notebooks/03-full-text-capture/v2/probe/test_detail_embed.mjs publisher
+    node notebooks/03-full-text-capture/v2/probe/test_detail_embed.mjs licences
+
+## Copy/access audit and PDF-bearing redundancy (D008)
+
+The redundancy chart and its separate institution/year tables use the overview PDF cohort only. No-PDF publications are removed; one-repository and multi-repository shares sum to that PDF cohort. Repository locations still use the full retained partner snapshot. The former 4.4% all-publication measure is historical. See metric 3.0.0 and D008. Publisher detail includes source Access status counts; different labels can overlap. Section 03 is labelled Access status.
+
+Read-only reproducible diagnostics:
+
+    python3 notebooks/03-full-text-capture/v2/probe/audit_embargo_restricted.py
+    python3 notebooks/03-full-text-capture/v2/probe/audit_redundancy.py
+
+See docs/theme-3-copy-access-redundancy-audit.md for counts and limits. These diagnostics preserve exact SQL/results in the run verification folder.
+
+Taverne annual detail has an institution-name search and an explicit year column, with one distinct-publication row per institution/year. Local search is preserved in SQL, embeds and calculation downloads; global filters still determine the available population. Verify the detail embed with `node notebooks/03-full-text-capture/v2/probe/test_detail_embed.mjs taverne` before executing SQL reconciliation and sealing. Source references independently reconstruct annual institution counts from same-file raw Taverne/access evidence.

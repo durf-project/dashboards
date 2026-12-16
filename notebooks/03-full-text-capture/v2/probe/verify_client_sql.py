@@ -7,6 +7,7 @@ manifest=json.loads((run/'manifest.json').read_text())
 c=duckdb.connect(str(run/'metrics.duckdb'),read_only=True)
 c.execute("ATTACH '"+manifest['parent_database'].replace("'","''")+"' AS baseline (READ_ONLY)")
 cases=json.loads((run/'verification/client-sql-cases.json').read_text())
+for panel_case in (run/'verification').glob('panel-*-sql.json'):cases+=json.loads(panel_case.read_text())
 canonical=lambda rows:sorted([json.dumps(list(r),sort_keys=True) for r in rows])
 for case in cases:
  actual=c.execute(case['sql']).fetchall()

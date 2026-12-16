@@ -11,7 +11,7 @@ The user confirmed three decisions: primary measures count deduplicated scholarl
 | Source | Snapshot 740; baseline run 20261118T075724857675Z; no refresh or repairs. |
 | File access | Each eligible PDF's own source access field. Missing attachment is not Closed access. Publication-record access is retained separately. |
 | Taverne opened file | A Taverne licence marker and explicit Open access on the same eligible PDF. All licence entries inspected. Count publication once. |
-| Default selection | Represented DURF partners, 2021–2025; all-source preset reproduces v1.1. |
+| Default selection | Represented DURF partners, 2021–2025; DURF partners are the fixed reporting universe; historical all-source results remain audit evidence. |
 | Institution identity | Explicit partner roster. AMC/VUmc endpoints form Amsterdam UMC for institutional analysis; repository-location diagnostics retain the old endpoint logic. |
 | Limitations | No live retrieval, legal verification, main-text role verification, permanent preservation verification, or source-quality repair. |
 

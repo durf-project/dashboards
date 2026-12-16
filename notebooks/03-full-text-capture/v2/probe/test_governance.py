@@ -25,7 +25,7 @@ def main():
   def make(name,rows):
    p=tmp/(name+'.duckdb');c=duckdb.connect(str(p));c.execute('CREATE TABLE v2_memberships(publication_key VARCHAR,flags INTEGER,pdf_access_bits INTEGER,pdf_licence_bits INTEGER,pdf_repositories INTEGER,repository VARCHAR,year INTEGER,publication_type VARCHAR,institution_key VARCHAR,publisher_status VARCHAR,publisher_group VARCHAR,access_bit INTEGER)')
    c.executemany('INSERT INTO v2_memberships VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',rows)
-   c.execute('CREATE VIEW v2_record_facts AS SELECT *,publication_key record_key FROM v2_memberships');c.execute("CREATE VIEW v2_file_facts AS SELECT publication_key record_key,publication_key file_entry_key,pdf_access_bits file_access_bit,(flags&1<>0) eligible_pdf FROM v2_memberships")
+   c.execute('CREATE VIEW v2_record_facts AS SELECT *,publication_key record_key FROM v2_memberships');c.execute("CREATE VIEW v2_file_facts AS SELECT publication_key record_key,publication_key file_entry_key,pdf_access_bits file_access_bit,(flags&1<>0) eligible_pdf,['cc_by']::VARCHAR[] licence_codes FROM v2_memberships")
    scope={'repositories':sorted(set(r[5] for r in rows)),'types':['Article'],'from':2021,'to':2025,'unknown_year':False,'preset':'all_sources'}
    b={**copy.deepcopy(meta),'queries':copy.deepcopy(q),'database':str(p),'baseline_database':str(baseline),'build_attempt_id':name,'dataset_fingerprint':name,'fact_rules_fingerprint':'facts-v1','source_snapshot_id':1,'selections':{'all_sources':{'scope':scope,'metrics':metric_values(meta['register'],run_queries(c,q,scope))}}};c.close();return b
   def row(id,flags,repo='repo-a'):return (id,flags,1 if flags&1 else 0,1 if flags&1 else 0,1 if flags&1 else 0,repo,2021,'Article',repo,'valid','Publisher',1 if flags&1 else 0)

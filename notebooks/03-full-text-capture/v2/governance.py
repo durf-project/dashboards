@@ -125,7 +125,7 @@ def register_markdown(register):
  return '\n'.join(lines)+'\n'
 def comparison_markdown(report,bundle):
  lines=['# Theme 3 data and rule change report','', 'Build: '+bundle['build_attempt_id']+'. Data snapshot: '+str(bundle['source_snapshot_id'])+'. Ruleset: '+bundle['ruleset']['id']+' '+bundle['ruleset']['version']+'.','', '## Current scope and denominators','', '| Scope | Metric | Numerator | Denominator | Value | Decision |','| --- | --- | ---: | ---: | ---: | --- |']
- ids=['institutional_pdf_coverage','institutional_pdf_gap','taverne_marker_share_legacy_pdf','taverne_marker_share_pdf','open_taverne_share_pdf','open_taverne_share_all','source_access_multiple_report_share','source_access_cross_institution_share','source_access_within_institution_share']
+ ids=['institutional_pdf_coverage','institutional_pdf_gap','multi_repository_pdf_share','taverne_marker_share_legacy_pdf','taverne_marker_share_pdf','open_taverne_share_pdf','open_taverne_share_all','source_access_multiple_report_share','source_access_cross_institution_share','source_access_within_institution_share']
  for case,s in bundle['selections'].items():
   for id in ids:
    m=s['metrics'][id];v='—' if m['value'] is None else f"{100*m['value']:.1f}%";lines.append(f"| {case} | {id} | {m['numerator']:,} | {m['denominator']:,} | {v} | {m['decision_status']} |")
@@ -151,7 +151,7 @@ def capture(c,run,manifest,queries,metadata):
  aliases=read(Path(manifest['parent_database']).parent/'hosts.json')
  fact_rules={'stages':manifest['code_hashes']['stages.sql'],'matching':manifest['matching_definition'],'pdf_policy':aliases,'partner_map':manifest['code_hashes']['partners.json'],'source_projection_and_matching_sql':{x['name']:x['sql_sha256'] for x in read(Path(manifest['parent_database']).parent/'manifest.json')['stages']}}
  bundle={**metadata,'queries':queries,'runtime':manifest.get('runtime'),'build_attempt_id':manifest['build_attempt_id'],'run_id':manifest['run_id'],'source_snapshot_id':manifest['source_snapshot_id'],'database':str(run/'metrics.duckdb'),'baseline_database':manifest['parent_database'],'dataset_fingerprint':digest(dataset),'fact_rules_fingerprint':digest(fact_rules),'code_hashes':manifest['code_hashes'],'selections':{}}
- for case in ['all_sources','durf_partners']:
+ for case in ['durf_partners']:
   scope=scope_for(c,case);bundle['selections'][case]={'scope':scope,'metrics':evaluate(c,bundle,scope)}
  # A read-only second connection can inspect materialised facts after the builder commits.
  c.execute('CHECKPOINT')
