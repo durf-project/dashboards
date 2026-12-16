@@ -1,0 +1,661 @@
+{
+  "schema_version": 1,
+  "register_version": "1.0.0",
+  "date": "2026-12-16",
+  "change_policy": "Meaning, numerator, denominator, unit, exclusions, source interpretation or scope changes require a new metric version or distinct metric ID. Presentation-only changes do not. Provisional definitions do not become confirmed through technical tests.",
+  "metrics": [
+    {
+      "version": "1.0.0",
+      "counting_unit": "distinct scholarly publication",
+      "source_fields": [
+        "record_key",
+        "publication_key",
+        "DOI",
+        "title",
+        "year",
+        "complete normalized author surnames",
+        "institutional PDF URI/format/host",
+        "attached-file access and licences"
+      ],
+      "rules": [
+        "matching.theme3-publications-v9",
+        "institutional-pdf.proxy-v1",
+        "existing-type-exclusions"
+      ],
+      "missing_values": "Missing PDF evidence does not establish no copy; absent file access is not Closed. Empty denominators produce null, displayed as a dash.",
+      "scope": "Active repository, publication-year and publication-type selection; evidence filters select whole publications within that scope.",
+      "limitations": [
+        "Incomplete harvest; institutional PDF links are proxies; main-text role, live retrieval and permanent preservation are unverified."
+      ],
+      "owner": "Theme 3 product owner; named metric steward not yet assigned",
+      "effective_from": "2026-12-16",
+      "id": "scholarly_publications",
+      "name": "Selected scholarly publications",
+      "meaning": "Number of selected deduplicated scholarly publications.",
+      "sql_query": "overview",
+      "numerator": {
+        "query": "overview",
+        "column": "publications",
+        "meaning": "All selected distinct scholarly publications"
+      },
+      "denominator": null,
+      "decision_status": "confirmed",
+      "decision_id": "D001",
+      "validation": [
+        "SQL/client reconciliation",
+        "source-grain checks",
+        "zero-denominator handling"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "version": "1.0.0",
+      "counting_unit": "distinct scholarly publication",
+      "source_fields": [
+        "record_key",
+        "publication_key",
+        "DOI",
+        "title",
+        "year",
+        "complete normalized author surnames",
+        "institutional PDF URI/format/host",
+        "attached-file access and licences"
+      ],
+      "rules": [
+        "matching.theme3-publications-v9",
+        "institutional-pdf.proxy-v1",
+        "existing-type-exclusions"
+      ],
+      "missing_values": "Missing PDF evidence does not establish no copy; absent file access is not Closed. Empty denominators produce null, displayed as a dash.",
+      "scope": "Active repository, publication-year and publication-type selection; evidence filters select whole publications within that scope.",
+      "limitations": [
+        "Incomplete harvest; institutional PDF links are proxies; main-text role, live retrieval and permanent preservation are unverified."
+      ],
+      "owner": "Theme 3 product owner; named metric steward not yet assigned",
+      "effective_from": "2026-12-16",
+      "id": "institutional_pdf_coverage",
+      "name": "Institutional PDF coverage",
+      "meaning": "Share of selected publications with an observed institutional PDF.",
+      "sql_query": "overview",
+      "numerator": {
+        "query": "overview",
+        "column": "with_pdf",
+        "meaning": "Distinct selected scholarly publications with institutional PDF evidence"
+      },
+      "denominator": {
+        "query": "overview",
+        "column": "publications",
+        "meaning": "All selected distinct scholarly publications"
+      },
+      "decision_status": "confirmed",
+      "decision_id": "D001",
+      "validation": [
+        "SQL/client reconciliation",
+        "source-grain checks",
+        "zero-denominator handling"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "version": "1.0.0",
+      "counting_unit": "distinct scholarly publication",
+      "source_fields": [
+        "record_key",
+        "publication_key",
+        "DOI",
+        "title",
+        "year",
+        "complete normalized author surnames",
+        "institutional PDF URI/format/host",
+        "attached-file access and licences"
+      ],
+      "rules": [
+        "matching.theme3-publications-v9",
+        "institutional-pdf.proxy-v1",
+        "existing-type-exclusions"
+      ],
+      "missing_values": "Missing PDF evidence does not establish no copy; absent file access is not Closed. Empty denominators produce null, displayed as a dash.",
+      "scope": "Active repository, publication-year and publication-type selection; evidence filters select whole publications within that scope.",
+      "limitations": [
+        "Incomplete harvest; institutional PDF links are proxies; main-text role, live retrieval and permanent preservation are unverified."
+      ],
+      "owner": "Theme 3 product owner; named metric steward not yet assigned",
+      "effective_from": "2026-12-16",
+      "id": "institutional_pdf_gap",
+      "name": "No institutional PDF observed",
+      "meaning": "Share of selected publications without an observed institutional PDF.",
+      "sql_query": "overview",
+      "numerator": {
+        "query": "overview",
+        "column": "no_pdf",
+        "meaning": "Distinct selected publications without selected institutional PDF evidence"
+      },
+      "denominator": {
+        "query": "overview",
+        "column": "publications",
+        "meaning": "All selected distinct scholarly publications"
+      },
+      "decision_status": "confirmed",
+      "decision_id": "D001",
+      "validation": [
+        "SQL/client reconciliation",
+        "source-grain checks",
+        "zero-denominator handling"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "version": "1.0.0",
+      "counting_unit": "distinct scholarly publication",
+      "source_fields": [
+        "record_key",
+        "publication_key",
+        "DOI",
+        "title",
+        "year",
+        "complete normalized author surnames",
+        "institutional PDF URI/format/host",
+        "attached-file access and licences"
+      ],
+      "rules": [
+        "matching.theme3-publications-v9",
+        "institutional-pdf.proxy-v1",
+        "existing-type-exclusions"
+      ],
+      "missing_values": "Missing PDF evidence does not establish no copy; absent file access is not Closed. Empty denominators produce null, displayed as a dash.",
+      "scope": "Selected publication population; PDF locations span the full retained snapshot.",
+      "limitations": [
+        "Incomplete harvest; institutional PDF links are proxies; main-text role, live retrieval and permanent preservation are unverified.",
+        "Repository endpoints do not establish independent storage systems or identical file versions."
+      ],
+      "owner": "Theme 3 product owner; named metric steward not yet assigned",
+      "effective_from": "2026-12-16",
+      "id": "multi_repository_pdf_share",
+      "name": "PDFs in two or more repositories",
+      "meaning": "Share of selected publications with PDF evidence at two or more endpoints in the full snapshot.",
+      "sql_query": "redundancy",
+      "numerator": {
+        "query": "redundancy",
+        "column": "publications",
+        "meaning": "Selected publications with two or more full-snapshot PDF locations",
+        "match": {
+          "pdf_locations": "2+"
+        }
+      },
+      "denominator": {
+        "query": "overview",
+        "column": "publications",
+        "meaning": "All selected distinct scholarly publications"
+      },
+      "decision_status": "requirement-derived",
+      "decision_id": "D002",
+      "validation": [
+        "SQL/client reconciliation",
+        "source-grain checks",
+        "zero-denominator handling"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "version": "1.0.0",
+      "counting_unit": "distinct scholarly publication",
+      "source_fields": [
+        "record_key",
+        "publication_key",
+        "DOI",
+        "title",
+        "year",
+        "complete normalized author surnames",
+        "institutional PDF URI/format/host",
+        "attached-file access and licences",
+        "legacy taverne flag"
+      ],
+      "rules": [
+        "matching.theme3-publications-v9",
+        "institutional-pdf.proxy-v1",
+        "existing-type-exclusions"
+      ],
+      "missing_values": "Missing PDF evidence does not establish no copy; absent file access is not Closed. Empty denominators produce null, displayed as a dash.",
+      "scope": "Active repository, publication-year and publication-type selection; evidence filters select whole publications within that scope.",
+      "limitations": [
+        "Incomplete harvest; institutional PDF links are proxies; main-text role, live retrieval and permanent preservation are unverified.",
+        "Marker and PDF need not refer to the same attachment; legacy extraction did not inspect every licence."
+      ],
+      "owner": "Theme 3 product owner; named metric steward not yet assigned",
+      "effective_from": "2026-12-16",
+      "id": "taverne_marker_share_legacy_pdf",
+      "name": "Legacy Taverne marker share among PDF-bearing publications",
+      "meaning": "The v1.1 measure: legacy first-file/first-licence marker plus any selected PDF on the matched publication.",
+      "sql_query": "legacy_taverne_pdf",
+      "numerator": {
+        "query": "legacy_taverne_pdf",
+        "column": "legacy_taverne_pdf",
+        "meaning": "Distinct publications with the legacy marker and any selected PDF"
+      },
+      "denominator": {
+        "query": "overview",
+        "column": "with_pdf",
+        "meaning": "Distinct selected scholarly publications with institutional PDF evidence"
+      },
+      "decision_status": "historical",
+      "decision_id": "D003",
+      "validation": [
+        "SQL/client reconciliation",
+        "source-grain checks",
+        "zero-denominator handling"
+      ],
+      "lifecycle": "historical"
+    },
+    {
+      "version": "1.0.0",
+      "counting_unit": "distinct scholarly publication",
+      "source_fields": [
+        "record_key",
+        "publication_key",
+        "DOI",
+        "title",
+        "year",
+        "complete normalized author surnames",
+        "institutional PDF URI/format/host",
+        "attached-file access and licences"
+      ],
+      "rules": [
+        "matching.theme3-publications-v9",
+        "institutional-pdf.proxy-v1",
+        "existing-type-exclusions"
+      ],
+      "missing_values": "Missing PDF evidence does not establish no copy; absent file access is not Closed. Empty denominators produce null, displayed as a dash.",
+      "scope": "Active repository, publication-year and publication-type selection; evidence filters select whole publications within that scope.",
+      "limitations": [
+        "Incomplete harvest; institutional PDF links are proxies; main-text role, live retrieval and permanent preservation are unverified."
+      ],
+      "owner": "Theme 3 product owner; named metric steward not yet assigned",
+      "effective_from": "2026-12-16",
+      "id": "taverne_marker_share_pdf",
+      "name": "Taverne-marked PDF share among PDF-bearing publications",
+      "meaning": "Share of PDF-bearing publications with a Taverne marker on any eligible PDF, inspecting all licence entries.",
+      "sql_query": "taverne",
+      "numerator": {
+        "query": "taverne",
+        "column": "marked_pdf",
+        "meaning": "Distinct publications with an eligible Taverne-marked PDF"
+      },
+      "denominator": {
+        "query": "overview",
+        "column": "with_pdf",
+        "meaning": "Distinct selected scholarly publications with institutional PDF evidence"
+      },
+      "decision_status": "provisional",
+      "decision_id": "D004",
+      "validation": [
+        "SQL/client reconciliation",
+        "source-grain checks",
+        "zero-denominator handling"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "version": "1.0.0",
+      "counting_unit": "distinct scholarly publication",
+      "source_fields": [
+        "record_key",
+        "publication_key",
+        "DOI",
+        "title",
+        "year",
+        "complete normalized author surnames",
+        "institutional PDF URI/format/host",
+        "attached-file access and licences"
+      ],
+      "rules": [
+        "matching.theme3-publications-v9",
+        "institutional-pdf.proxy-v1",
+        "existing-type-exclusions"
+      ],
+      "missing_values": "Missing PDF evidence does not establish no copy; absent file access is not Closed. Empty denominators produce null, displayed as a dash.",
+      "scope": "Active repository, publication-year and publication-type selection; evidence filters select whole publications within that scope.",
+      "limitations": [
+        "Incomplete harvest; institutional PDF links are proxies; main-text role, live retrieval and permanent preservation are unverified.",
+        "Missing or stale access/licence metadata may prevent explicit-open confirmation."
+      ],
+      "owner": "Theme 3 product owner; named metric steward not yet assigned",
+      "effective_from": "2026-12-16",
+      "id": "open_taverne_share_all",
+      "name": "Reported-open Taverne share of all publications",
+      "meaning": "Share of all selected publications with Taverne and Open access reported on the same eligible PDF.",
+      "sql_query": "taverne",
+      "numerator": {
+        "query": "taverne",
+        "column": "open_taverne_pdf",
+        "meaning": "Distinct publications with a same-file Taverne marker and explicit Open access"
+      },
+      "denominator": {
+        "query": "overview",
+        "column": "publications",
+        "meaning": "All selected distinct scholarly publications"
+      },
+      "decision_status": "provisional",
+      "decision_id": "D004",
+      "validation": [
+        "SQL/client reconciliation",
+        "source-grain checks",
+        "zero-denominator handling"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "version": "1.0.0",
+      "counting_unit": "distinct scholarly publication",
+      "source_fields": [
+        "record_key",
+        "publication_key",
+        "DOI",
+        "title",
+        "year",
+        "complete normalized author surnames",
+        "institutional PDF URI/format/host",
+        "attached-file access and licences"
+      ],
+      "rules": [
+        "matching.theme3-publications-v9",
+        "institutional-pdf.proxy-v1",
+        "existing-type-exclusions"
+      ],
+      "missing_values": "Missing PDF evidence does not establish no copy; absent file access is not Closed. Empty denominators produce null, displayed as a dash.",
+      "scope": "Active repository, publication-year and publication-type selection; evidence filters select whole publications within that scope.",
+      "limitations": [
+        "Incomplete harvest; institutional PDF links are proxies; main-text role, live retrieval and permanent preservation are unverified."
+      ],
+      "owner": "Theme 3 product owner; named metric steward not yet assigned",
+      "effective_from": "2026-12-16",
+      "id": "open_taverne_share_pdf",
+      "name": "Reported-open Taverne share among PDF-bearing publications",
+      "meaning": "The same explicitly-open Taverne numerator with a PDF-bearing publication denominator.",
+      "sql_query": "taverne",
+      "numerator": {
+        "query": "taverne",
+        "column": "open_taverne_pdf",
+        "meaning": "Distinct publications with a same-file Taverne marker and explicit Open access"
+      },
+      "denominator": {
+        "query": "overview",
+        "column": "with_pdf",
+        "meaning": "Distinct selected scholarly publications with institutional PDF evidence"
+      },
+      "decision_status": "provisional",
+      "decision_id": "D004",
+      "validation": [
+        "SQL/client reconciliation",
+        "source-grain checks",
+        "zero-denominator handling"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "version": "1.0.0",
+      "counting_unit": "distinct scholarly publication",
+      "source_fields": [
+        "record_key",
+        "publication_key",
+        "DOI",
+        "title",
+        "year",
+        "complete normalized author surnames",
+        "institutional PDF URI/format/host",
+        "attached-file access and licences"
+      ],
+      "rules": [
+        "matching.theme3-publications-v9",
+        "institutional-pdf.proxy-v1",
+        "existing-type-exclusions"
+      ],
+      "missing_values": "Missing PDF evidence does not establish no copy; absent file access is not Closed. Empty denominators produce null, displayed as a dash.",
+      "scope": "Active repository, publication-year and publication-type selection; evidence filters select whole publications within that scope.",
+      "limitations": [
+        "Incomplete harvest; institutional PDF links are proxies; main-text role, live retrieval and permanent preservation are unverified."
+      ],
+      "owner": "Theme 3 product owner; named metric steward not yet assigned",
+      "effective_from": "2026-12-16",
+      "id": "file_access_distribution",
+      "name": "Access reports on institutional PDFs",
+      "meaning": "Exclusive publication groups by the combination of their eligible PDF access reports.",
+      "sql_query": "file_access",
+      "numerator": {
+        "query": "file_access",
+        "column": "publications",
+        "meaning": "Distinct PDF-bearing publications per exact nonzero access mask"
+      },
+      "denominator": {
+        "query": "overview",
+        "column": "with_pdf",
+        "meaning": "Distinct selected scholarly publications with institutional PDF evidence"
+      },
+      "decision_status": "requirement-derived",
+      "decision_id": "D002",
+      "validation": [
+        "SQL/client reconciliation",
+        "Groups sum to PDF-bearing publication denominator",
+        "Missing attachment never becomes Closed"
+      ],
+      "lifecycle": "active",
+      "kind": "distribution",
+      "category_column": "file_access_bits",
+      "exclude_categories": [
+        0
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "counting_unit": "distinct scholarly publication",
+      "source_fields": [
+        "record_key",
+        "publication_key",
+        "DOI",
+        "title",
+        "year",
+        "complete normalized author surnames",
+        "institutional PDF URI/format/host",
+        "attached-file access and licences"
+      ],
+      "rules": [
+        "matching.theme3-publications-v9",
+        "institutional-pdf.proxy-v1",
+        "existing-type-exclusions"
+      ],
+      "missing_values": "Missing PDF evidence does not establish no copy; absent file access is not Closed. Empty denominators produce null, displayed as a dash.",
+      "scope": "Active repository, publication-year and publication-type selection; evidence filters select whole publications within that scope.",
+      "limitations": [
+        "Incomplete harvest; institutional PDF links are proxies; main-text role, live retrieval and permanent preservation are unverified."
+      ],
+      "owner": "Theme 3 product owner; named metric steward not yet assigned",
+      "effective_from": "2026-12-16",
+      "id": "pdf_licence_distribution",
+      "name": "Reported PDF licence combinations",
+      "meaning": "Exclusive publication groups by all eligible PDF licence categories.",
+      "sql_query": "licences",
+      "numerator": {
+        "query": "licences",
+        "column": "publications",
+        "meaning": "Distinct PDF-bearing publications per licence combination"
+      },
+      "denominator": {
+        "query": "overview",
+        "column": "with_pdf",
+        "meaning": "Distinct selected scholarly publications with institutional PDF evidence"
+      },
+      "decision_status": "requirement-derived",
+      "decision_id": "D002",
+      "validation": [
+        "SQL/client reconciliation",
+        "source-grain checks",
+        "zero-denominator handling"
+      ],
+      "lifecycle": "active",
+      "kind": "distribution",
+      "category_column": "licence_bits"
+    },
+    {
+      "version": "1.0.0",
+      "counting_unit": "distinct scholarly publication",
+      "source_fields": [
+        "record_key",
+        "publication_key",
+        "DOI",
+        "title",
+        "year",
+        "complete normalized author surnames",
+        "institutional PDF URI/format/host",
+        "attached-file access and licences"
+      ],
+      "rules": [
+        "matching.theme3-publications-v9",
+        "institutional-pdf.proxy-v1",
+        "existing-type-exclusions"
+      ],
+      "missing_values": "Missing/conflicting publisher attribution stays in overall totals and is excluded from named publisher rates. Empty denominators produce null.",
+      "scope": "Active repository, publication-year and publication-type selection; evidence filters select whole publications within that scope.",
+      "limitations": [
+        "Incomplete harvest; institutional PDF links are proxies; main-text role, live retrieval and permanent preservation are unverified."
+      ],
+      "owner": "Theme 3 product owner; named metric steward not yet assigned",
+      "effective_from": "2026-12-16",
+      "id": "publisher_pdf_gap",
+      "name": "Publisher-specific PDF gap",
+      "meaning": "Share without PDF evidence within each valid, uniquely attributed publisher group.",
+      "sql_query": "publishers",
+      "numerator": {
+        "query": "publishers",
+        "column": "missing_pdf",
+        "meaning": "Distinct publications without PDF evidence in the publisher group"
+      },
+      "denominator": {
+        "query": "publishers",
+        "column": "publications",
+        "meaning": "All valid uniquely attributed publications in that publisher group"
+      },
+      "decision_status": "requirement-derived",
+      "decision_id": "D002",
+      "validation": [
+        "SQL/client reconciliation",
+        "source-grain checks",
+        "zero-denominator handling"
+      ],
+      "lifecycle": "active",
+      "kind": "grouped_ratio",
+      "category_column": "publisher_group"
+    },
+    {
+      "version": "1.0.0",
+      "counting_unit": "distinct source record",
+      "source_fields": [
+        "record_key",
+        "publication_key",
+        "DOI",
+        "title",
+        "year",
+        "complete normalized author surnames",
+        "institutional PDF URI/format/host",
+        "attached-file access and licences"
+      ],
+      "rules": [
+        "matching.theme3-publications-v9",
+        "institutional-pdf.proxy-v1",
+        "existing-type-exclusions"
+      ],
+      "missing_values": "Missing PDF evidence does not establish no copy; absent file access is not Closed. Empty denominators produce null, displayed as a dash.",
+      "scope": "Active repository, publication-year and publication-type selection; evidence filters select whole publications within that scope.",
+      "limitations": [
+        "Incomplete harvest; institutional PDF links are proxies; main-text role, live retrieval and permanent preservation are unverified."
+      ],
+      "owner": "Theme 3 product owner; named metric steward not yet assigned",
+      "effective_from": "2026-12-16",
+      "id": "registered_source_records",
+      "name": "Registered source-record identities",
+      "meaning": "Diagnostic source volume, separate from scholarly-publication counts.",
+      "sql_query": "registered_records",
+      "numerator": {
+        "query": "registered_records",
+        "column": "source_records",
+        "meaning": "Distinct selected source-record identities"
+      },
+      "denominator": null,
+      "decision_status": "requirement-derived",
+      "decision_id": "D002",
+      "validation": [
+        "SQL/client reconciliation",
+        "source-grain checks",
+        "zero-denominator handling"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "version": "1.0.0",
+      "counting_unit": "distinct record_key + file_ordinal",
+      "source_fields": [
+        "record_key",
+        "publication_key",
+        "DOI",
+        "title",
+        "year",
+        "complete normalized author surnames",
+        "institutional PDF URI/format/host",
+        "attached-file access and licences"
+      ],
+      "rules": [
+        "matching.theme3-publications-v9",
+        "institutional-pdf.proxy-v1",
+        "existing-type-exclusions"
+      ],
+      "missing_values": "Missing PDF evidence does not establish no copy; absent file access is not Closed. Empty denominators produce null, displayed as a dash.",
+      "scope": "Active repository, publication-year and publication-type selection; evidence filters select whole publications within that scope.",
+      "limitations": [
+        "Incomplete harvest; institutional PDF links are proxies; main-text role, live retrieval and permanent preservation are unverified."
+      ],
+      "owner": "Theme 3 product owner; named metric steward not yet assigned",
+      "effective_from": "2026-12-16",
+      "id": "institutional_pdf_entries",
+      "name": "Institutional PDF attachment entries",
+      "meaning": "Diagnostic attachment-entry counts by source access label.",
+      "sql_query": "file_entries",
+      "numerator": {
+        "query": "file_entries",
+        "column": "pdf_entries",
+        "meaning": "Distinct eligible attachment entries per access label"
+      },
+      "denominator": null,
+      "decision_status": "requirement-derived",
+      "decision_id": "D002",
+      "validation": [
+        "SQL/client reconciliation",
+        "source-grain checks",
+        "zero-denominator handling"
+      ],
+      "lifecycle": "active",
+      "kind": "distribution_count",
+      "category_column": "file_access_bit"
+    }
+  ],
+  "sections": {
+    "coverage": [
+      "scholarly_publications",
+      "institutional_pdf_coverage",
+      "institutional_pdf_gap"
+    ],
+    "redundancy": [
+      "multi_repository_pdf_share"
+    ],
+    "access": [
+      "file_access_distribution",
+      "pdf_licence_distribution"
+    ],
+    "taverne": [
+      "open_taverne_share_all",
+      "taverne_marker_share_pdf",
+      "open_taverne_share_pdf",
+      "taverne_marker_share_legacy_pdf"
+    ],
+    "publishers": [
+      "publisher_pdf_gap"
+    ]
+  }
+}

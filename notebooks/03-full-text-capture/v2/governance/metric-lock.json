@@ -1,0 +1,15 @@
+{
+  "scholarly_publications@1.0.0": "a96c5d3f7a50e081a092cccd7ec363275cb7dbb13437e96817e08e7b7a446e13",
+  "institutional_pdf_coverage@1.0.0": "4d502b23912d13acc9f38ac072e9282635d356e9d27ff4a69014a01ce7d80502",
+  "institutional_pdf_gap@1.0.0": "cbbf302eac4396e0ecfcc488b6f9b33a1d21c7bad5d0c6a9d2d27760fa0d0941",
+  "multi_repository_pdf_share@1.0.0": "fbb6c357d9958788d264cf86a094df914b9377ba7c025632f0cc24c48b38b260",
+  "taverne_marker_share_legacy_pdf@1.0.0": "a47cd02425c28d6baaff9db2e1116dfb15238ac4bb56c3c6d79fb0b839f6185b",
+  "taverne_marker_share_pdf@1.0.0": "d49cd3817c8ece10f9f4cb22b182ad1071b795c5073ceeba585b03d9021c90fe",
+  "open_taverne_share_all@1.0.0": "14de751ad5943d4bc48d07394e513dcf063d4b5b76f6abcaaa3333b6505ebd76",
+  "open_taverne_share_pdf@1.0.0": "0c2d1bdfbd8d6f0bad809277ee2dfa910f55dd271c44a4eaa8292b4f4004d176",
+  "file_access_distribution@1.0.0": "8a2f7fd0f3b5e4dd108be467804faa689e027705f890bd2fe339d7482c339a9d",
+  "pdf_licence_distribution@1.0.0": "d2cb821c4408a4ddfad2d819301151e3dcb2ed146052a1f1e3bf17526a2adfc3",
+  "publisher_pdf_gap@1.0.0": "d9cd8c4a58f7fb82fbb05a7cf74dcfbcd5bd420ca777f1a849dc818e9dee867a",
+  "registered_source_records@1.0.0": "9908d0d64f67440ad7eae32fe91ee0169c841d99468da76e2a9c6e6987b63d0c",
+  "institutional_pdf_entries@1.0.0": "76551ad00cd252f071d77a3a4c8f71312e2960454eaafdcaade837e48592247a"
+}

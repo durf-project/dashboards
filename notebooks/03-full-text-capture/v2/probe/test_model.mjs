@@ -1,0 +1,40 @@
+import fs from 'node:fs';
+import zlib from 'node:zlib';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+const here=path.dirname(new URL(import.meta.url).pathname),root=path.resolve(here,'../..');
+const run=JSON.parse(fs.readFileSync(path.join(root,'data/requirements-v2/latest.json'))).path;
+const data=JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(run,'dashboard.json.gz'))));
+vm.runInThisContext(fs.readFileSync(path.join(here,'../model.js'),'utf8'));
+const M=globalThis.Theme3V2Model,all=data.repositories.map((_,i)=>i),types=data.types.map((_,i)=>i);
+const state=()=>({repositories:new Set(all),types:new Set(types),from:2021,to:2025,unknownYear:false,fileAccess:'any',taverne:'any'});
+const references=JSON.parse(fs.readFileSync(path.join(run,'verification/source-reference.json'))),queries=[];
+for(const ref of references){
+ const s=state();
+ if(ref.name==='durf_partners')s.repositories=new Set(data.partner_repositories);
+ if(ref.name==='amsterdam_umc')s.repositories=new Set(all.filter(i=>['pure.amsterdamumc.nl','research.vumc.nl'].includes(data.repositories[i][0])));
+ if(ref.name==='vu_2021'){s.repositories=new Set(all.filter(i=>data.repositories[i][0]==='research.vu.nl'));s.from=s.to=2021;}
+ if(ref.name==='journal_2025'){s.types=new Set([data.types.indexOf('Journal article')]);s.from=s.to=2025;}
+ if(ref.name==='empty')s.repositories.clear();
+ let rows=data.memberships.filter(r=>ref.name==='unknown_years'?r[2]===null:M.matches(r,s));
+ const t=M.evaluate(rows,data),expected=ref.results.overview.rows[0];
+ assert.deepEqual([t.total,t.pdf,t.markedPdf,t.openTavernePdf,t.pdfOutside],expected,ref.name);
+ assert.deepEqual([...t.fileAccess].sort((a,b)=>a[0]-b[0]),ref.results.access.rows,ref.name+' file masks');
+ if(ref.name==='unknown_years'){s.from=0;s.to=0;s.unknownYear=true;}
+ const entries=M.fileEntries(data.file_cube,s,new Set(t.pubs.keys()));
+ assert.equal(entries.total,ref.results.entries.rows[0][0],ref.name+' file entries');
+ assert.equal(t.total,t.pdf+t.missing);assert.equal([...t.fileAccess.values()].reduce((a,b)=>a+b,0),t.total);
+}
+// Every displayed metric gets a retained SQL/UI reconciliation, including cohort filters.
+for(const [name,change]of [['all',()=>{}],['partners',s=>s.repositories=new Set(data.partner_repositories)],['open_files',s=>s.fileAccess='1'],['no_pdf',s=>s.fileAccess='none'],['open_taverne',s=>s.taverne='open'],['marked_not_open',s=>s.taverne='not-open'],['closed',s=>s.fileAccess='2'],['one_year',s=>s.from=s.to=2025]]){
+ const s=state();change(s);const rows=M.filterPopulation(data.memberships.filter(r=>M.matches(r,s)),data,s),t=M.evaluate(rows,data),entry=M.fileEntries(data.file_cube,s,new Set(t.pubs.keys()));
+ const expected={overview:[[t.total,t.pdf,t.missing,t.pdfOutside]],file_access:[...t.fileAccess],licences:[...t.licences],taverne:[[t.total,t.pdf,t.markedPdf,t.openTavernePdf,t.legacyTaverne]],registered_records:[[t.records,t.total]],legacy_taverne_pdf:[[[...t.pubs.values()].filter(p=>(p.flags&65)===65).length,t.pdf]],file_entries:[...entry.access],redundancy:t.copies.map((n,i)=>[i===2?'2+':String(i),n]).filter(([,n])=>n),publishers:t.publishers.map(p=>[p.key,p.total,p.missing])};
+ for(const [key,col]of [['years',2],['types',3],['institutions',r=>data.repo_organisation[r[1]]]])expected[key]=M.grouped(rows,col,data).map(g=>[key==='types'?data.types[g.key]:key==='institutions'?data.organisations[g.key][0]:g.key,g.total,g.pdf]);
+ expected.publisher_years=M.grouped(rows,2,data).flatMap(y=>y.publishers.map(p=>[y.key,p.key,p.total,p.missing]));
+ for(const[suffix,col]of [['years',2],['institutions',r=>data.repo_organisation[r[1]]]]){const groups=M.grouped(rows,col,data),key=g=>suffix==='years'?g.key:data.organisations[g.key][0];expected['access_'+suffix]=groups.flatMap(g=>[...g.fileAccess].map(([mask,n])=>[key(g),mask,n]));expected['redundancy_'+suffix]=groups.flatMap(g=>g.copies.map((n,i)=>[key(g),i===2?'2+':String(i),n]).filter(([, ,n])=>n));expected['taverne_'+suffix]=groups.map(g=>[key(g),g.total,g.openTavernePdf]);}
+ for(const[key,value]of Object.entries(expected))queries.push({case:name,metric:key,sql:data.metrics[key].sql.replaceAll('$WHERE',M.where(s,data)),expected:value});
+}
+fs.writeFileSync(path.join(run,'verification/client-sql-cases.json'),JSON.stringify(queries));
+fs.copyFileSync(new URL(import.meta.url),path.join(run,'verification/test_model.mjs'));
+console.log('PASS: independent source/model comparisons across 7 selections; 152 client SQL reconciliation cases prepared.');

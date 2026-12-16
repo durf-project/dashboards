@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "version": "1.0.0",
+  "decisions": [
+    {
+      "id": "D001",
+      "date": "2026-12-15",
+      "status": "confirmed",
+      "agreed_by": "User, explicit conversation instruction",
+      "decision": "Deduplicated scholarly-publication counts; existing PDF-copy proxy and limitations; reuse snapshot 740.",
+      "evidence": "use deduplicated counts of scholarly publications ... file copy count will preserve the same logic ... reuse the snapshot",
+      "applies_to": [
+        "scholarly_publications",
+        "institutional_pdf_coverage",
+        "institutional_pdf_gap"
+      ]
+    },
+    {
+      "id": "D002",
+      "date": "2026-12-15",
+      "status": "requirement-derived",
+      "agreed_by": null,
+      "decision": "Additional analyses and partner-first scope implement Pascal\u2019s proposal updated 9 December 2026; this is a requirement interpretation, not a separately recorded metric approval.",
+      "source": "Theme3_Activity1_Dashboard_proposal_PB_v2_02-10-2026.pdf",
+      "applies_to": [
+        "multi_repository_pdf_share",
+        "file_access_distribution",
+        "pdf_licence_distribution",
+        "publisher_pdf_gap",
+        "registered_source_records",
+        "institutional_pdf_entries"
+      ]
+    },
+    {
+      "id": "D003",
+      "date": "2026-12-16",
+      "status": "historical",
+      "agreed_by": null,
+      "decision": "Reconstructed v1.1 Taverne definition for like-for-like comparison; retain as a separate historical metric.",
+      "evidence": "Frozen static-v1.1.html model and headline use tavernePdf / pdf.",
+      "applies_to": [
+        "taverne_marker_share_legacy_pdf"
+      ]
+    },
+    {
+      "id": "D004",
+      "date": "2026-12-16",
+      "status": "provisional",
+      "agreed_by": null,
+      "decision": "Current v2 Taverne headline requires same-file marker plus explicit Open access and divides by all publications. Alternatives have distinct IDs.",
+      "evidence": "Assistant implementation and subsequent explanation; no explicit user approval of the replacement headline/denominator is recorded.",
+      "review_question": "Which Taverne measure should be the primary headline?",
+      "applies_to": [
+        "open_taverne_share_all",
+        "open_taverne_share_pdf",
+        "taverne_marker_share_pdf"
+      ]
+    },
+    {
+      "id": "D005",
+      "date": "2026-12-16",
+      "status": "confirmed",
+      "agreed_by": "User, explicit conversation instruction",
+      "decision": "Implement versioned metric definitions, decision history and automatic comparisons; include the implementation in local Git.",
+      "evidence": "ok, let\u2019s do that; and it should then be added to git too",
+      "applies_to": [
+        "governance architecture"
+      ]
+    }
+  ]
+}

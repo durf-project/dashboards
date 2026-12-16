@@ -1,0 +1,19 @@
+{
+  "id": "theme3.analysis",
+  "version": "2.0.0",
+  "register_version": "1.0.0",
+  "matching_definition": "theme3-publications-v9",
+  "pdf_proxy_version": "institutional-pdf.proxy-v1",
+  "file_evidence_definition": "theme3-file-evidence-v2.0.0",
+  "default_selection": {
+    "preset": "durf_partners",
+    "years": [
+      2021,
+      2025
+    ],
+    "publication_types": "all included types",
+    "version": "1.0.0"
+  },
+  "source_snapshot": "Bound by the run manifest, independently of this ruleset.",
+  "approval": "Per-metric decision status; unresolved Taverne definitions remain provisional."
+}

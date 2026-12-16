@@ -22,3 +22,23 @@ uv.lock
 # Local machine state
 .ori-agent
 .ori-preflight
+
+# Theme 3: retain governed run data locally; never add multi-GB audit tables to git.
+# The page embeds the verified aggregates. Code and the compact latest-run report are tracked.
+notebooks/03-full-text-capture/data/runs/
+notebooks/03-full-text-capture/data/latest.json
+notebooks/03-full-text-capture/data/latest-publications.json
+
+# Standalone exports are reproducible from the dashboard source.
+exports/
+
+# Versioned source author projections retained alongside the metric runs.
+notebooks/03-full-text-capture/data/author-extractions/
+notebooks/03-full-text-capture/data/latest-authors.json
+
+notebooks/03-full-text-capture/data/publisher-extractions/
+notebooks/03-full-text-capture/data/latest-publishers.json
+
+# Theme 3 governed snapshots and build ledgers remain local; compact reports are tracked.
+notebooks/03-full-text-capture/data/requirements-v2/
+notebooks/03-full-text-capture/v2/node_modules/

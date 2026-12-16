@@ -1,0 +1,97 @@
+{
+  "overview": {
+    "name": "Selected scholarly publications and institutional PDF evidence",
+    "sql": "WITH selected AS (SELECT * FROM v2_memberships WHERE $WHERE), pubs AS (\n SELECT publication_key,bit_or(flags) flags,bit_or(pdf_access_bits) file_access_bits,bit_or(pdf_licence_bits) licence_bits,max(pdf_repositories) pdf_repositories\n FROM selected GROUP BY publication_key\n) SELECT COUNT(DISTINCT publication_key) publications,COUNT(DISTINCT publication_key) FILTER(WHERE flags&1<>0) with_pdf,COUNT(DISTINCT publication_key) FILTER(WHERE flags&1=0) no_pdf,COUNT(DISTINCT publication_key) FILTER(WHERE flags&1=0 AND pdf_repositories>0) pdf_outside_selection FROM pubs;",
+    "unit": "deduplicated publication_key unless explicitly stated otherwise"
+  },
+  "file_access": {
+    "name": "Access of the attached institutional PDFs",
+    "sql": "WITH selected AS (SELECT * FROM v2_memberships WHERE $WHERE), pubs AS (\n SELECT publication_key,bit_or(flags) flags,bit_or(pdf_access_bits) file_access_bits,bit_or(pdf_licence_bits) licence_bits,max(pdf_repositories) pdf_repositories\n FROM selected GROUP BY publication_key\n) SELECT file_access_bits,COUNT(DISTINCT publication_key) publications FROM pubs GROUP BY file_access_bits ORDER BY file_access_bits;",
+    "unit": "deduplicated publication_key unless explicitly stated otherwise"
+  },
+  "licences": {
+    "name": "Exact combinations of reported PDF licence categories",
+    "sql": "WITH selected AS (SELECT * FROM v2_memberships WHERE $WHERE), pubs AS (\n SELECT publication_key,bit_or(flags) flags,bit_or(pdf_access_bits) file_access_bits,bit_or(pdf_licence_bits) licence_bits,max(pdf_repositories) pdf_repositories\n FROM selected GROUP BY publication_key\n) SELECT licence_bits,COUNT(DISTINCT publication_key) publications FROM pubs WHERE flags&1<>0 GROUP BY licence_bits ORDER BY publications DESC;",
+    "unit": "deduplicated publication_key unless explicitly stated otherwise"
+  },
+  "taverne": {
+    "name": "Same-file Taverne marker and explicit Open access; denominator all selected publications",
+    "sql": "WITH selected AS (SELECT * FROM v2_memberships WHERE $WHERE), pubs AS (\n SELECT publication_key,bit_or(flags) flags,bit_or(pdf_access_bits) file_access_bits,bit_or(pdf_licence_bits) licence_bits,max(pdf_repositories) pdf_repositories\n FROM selected GROUP BY publication_key\n) SELECT COUNT(DISTINCT publication_key) publications,COUNT(DISTINCT publication_key) FILTER(WHERE flags&1<>0) with_pdf,COUNT(DISTINCT publication_key) FILTER(WHERE flags&2048<>0) marked_pdf,COUNT(DISTINCT publication_key) FILTER(WHERE flags&4096<>0) open_taverne_pdf,COUNT(DISTINCT publication_key) FILTER(WHERE flags&64<>0) legacy_marker FROM pubs;",
+    "unit": "deduplicated publication_key unless explicitly stated otherwise"
+  },
+  "legacy_taverne_pdf": {
+    "name": "Historical v1.1 Taverne marker plus any PDF; PDF-bearing denominator",
+    "sql": "WITH selected AS (SELECT * FROM v2_memberships WHERE $WHERE), pubs AS (\n SELECT publication_key,bit_or(flags) flags,bit_or(pdf_access_bits) file_access_bits,bit_or(pdf_licence_bits) licence_bits,max(pdf_repositories) pdf_repositories\n FROM selected GROUP BY publication_key\n) SELECT COUNT(DISTINCT publication_key) FILTER(WHERE flags&65=65) legacy_taverne_pdf,COUNT(DISTINCT publication_key) FILTER(WHERE flags&1<>0) with_pdf FROM pubs;",
+    "unit": "deduplicated publication_key unless explicitly stated otherwise"
+  },
+  "redundancy": {
+    "name": "All-snapshot PDF locations for the selected publication population",
+    "sql": "WITH selected AS (SELECT * FROM v2_memberships WHERE $WHERE), pubs AS (\n SELECT publication_key,bit_or(flags) flags,bit_or(pdf_access_bits) file_access_bits,bit_or(pdf_licence_bits) licence_bits,max(pdf_repositories) pdf_repositories\n FROM selected GROUP BY publication_key\n) SELECT CASE WHEN pdf_repositories=0 THEN '0' WHEN pdf_repositories=1 THEN '1' ELSE '2+' END pdf_locations,COUNT(DISTINCT publication_key) publications FROM pubs GROUP BY ALL;",
+    "unit": "deduplicated publication_key unless explicitly stated otherwise"
+  },
+  "registered_records": {
+    "name": "Distinct source record identities: reconciliation only",
+    "sql": "WITH selected AS (SELECT * FROM v2_record_facts WHERE $WHERE) SELECT COUNT(DISTINCT record_key) source_records,COUNT(DISTINCT publication_key) publications FROM selected;",
+    "unit": "deduplicated publication_key unless explicitly stated otherwise"
+  },
+  "file_entries": {
+    "name": "Institutional PDF entries, not deduplicated scholarly publications",
+    "sql": "WITH selected AS (SELECT * FROM v2_record_facts WHERE $WHERE) SELECT f.file_access_bit,COUNT(DISTINCT f.file_entry_key) pdf_entries FROM selected r JOIN v2_file_facts f USING(record_key) WHERE f.eligible_pdf GROUP BY f.file_access_bit;",
+    "unit": "deduplicated publication_key unless explicitly stated otherwise"
+  },
+  "years": {
+    "name": "Publication and PDF counts by year",
+    "sql": "WITH selected AS (SELECT * FROM v2_memberships WHERE $WHERE), pubs AS (\n SELECT year,publication_key,bit_or(flags) flags FROM selected GROUP BY year,publication_key\n) SELECT year,COUNT(DISTINCT publication_key) publications,COUNT(DISTINCT publication_key) FILTER(WHERE flags&1<>0) with_pdf FROM pubs GROUP BY year ORDER BY year;",
+    "unit": "deduplicated publication_key unless explicitly stated otherwise"
+  },
+  "types": {
+    "name": "Publication and PDF counts by publication_type",
+    "sql": "WITH selected AS (SELECT * FROM v2_memberships WHERE $WHERE), pubs AS (\n SELECT publication_type,publication_key,bit_or(flags) flags FROM selected GROUP BY publication_type,publication_key\n) SELECT publication_type,COUNT(DISTINCT publication_key) publications,COUNT(DISTINCT publication_key) FILTER(WHERE flags&1<>0) with_pdf FROM pubs GROUP BY publication_type ORDER BY publication_type;",
+    "unit": "deduplicated publication_key unless explicitly stated otherwise"
+  },
+  "institutions": {
+    "name": "Publication and PDF counts by institution_key",
+    "sql": "WITH selected AS (SELECT * FROM v2_memberships WHERE $WHERE), pubs AS (\n SELECT institution_key,publication_key,bit_or(flags) flags FROM selected GROUP BY institution_key,publication_key\n) SELECT institution_key,COUNT(DISTINCT publication_key) publications,COUNT(DISTINCT publication_key) FILTER(WHERE flags&1<>0) with_pdf FROM pubs GROUP BY institution_key ORDER BY institution_key;",
+    "unit": "deduplicated publication_key unless explicitly stated otherwise"
+  },
+  "publishers": {
+    "name": "Publisher-specific gaps; shared publications counted once per selected publisher assignment",
+    "sql": "WITH selected AS (SELECT * FROM v2_memberships WHERE $WHERE), pubs AS (\n SELECT publication_key,bool_or(flags&1<>0) pdf,bool_or(publisher_status='multiple_publishers') source_error,\n COUNT(DISTINCT publisher_group) FILTER(WHERE publisher_status='valid') publisher_groups,\n min(publisher_group) FILTER(WHERE publisher_status='valid') publisher_group\n FROM selected GROUP BY publication_key\n) SELECT publisher_group,COUNT(DISTINCT publication_key) publications,\n COUNT(DISTINCT publication_key) FILTER(WHERE NOT pdf) missing_pdf\n FROM pubs WHERE NOT source_error AND publisher_groups=1 GROUP BY publisher_group ORDER BY missing_pdf DESC,publications DESC,publisher_group;",
+    "unit": "deduplicated publication_key unless explicitly stated otherwise"
+  },
+  "publisher_years": {
+    "name": "Publisher gaps by publication year",
+    "sql": "WITH selected AS (SELECT * FROM v2_memberships WHERE $WHERE), pubs AS (\n SELECT year,publication_key,bool_or(flags&1<>0) pdf,bool_or(publisher_status='multiple_publishers') source_error,\n COUNT(DISTINCT publisher_group) FILTER(WHERE publisher_status='valid') publisher_groups,min(publisher_group) FILTER(WHERE publisher_status='valid') publisher_group\n FROM selected GROUP BY year,publication_key\n) SELECT year,publisher_group,COUNT(DISTINCT publication_key) publications,COUNT(DISTINCT publication_key) FILTER(WHERE NOT pdf) missing_pdf\n FROM pubs WHERE NOT source_error AND publisher_groups=1 GROUP BY year,publisher_group ORDER BY year,missing_pdf DESC,publisher_group;",
+    "unit": "deduplicated publication_key unless explicitly stated otherwise"
+  },
+  "access_years": {
+    "name": "Attached-PDF access combinations by year",
+    "sql": "WITH selected AS (SELECT * FROM v2_memberships WHERE $WHERE), pubs AS (\n SELECT year,publication_key,bit_or(flags) flags,bit_or(pdf_access_bits) mask,max(pdf_repositories) locations FROM selected GROUP BY year,publication_key\n ) SELECT year,mask,COUNT(DISTINCT publication_key) publications FROM pubs GROUP BY year,mask;",
+    "unit": "deduplicated publication_key unless explicitly stated otherwise"
+  },
+  "redundancy_years": {
+    "name": "Full-snapshot PDF location groups by year",
+    "sql": "WITH selected AS (SELECT * FROM v2_memberships WHERE $WHERE), pubs AS (\n SELECT year,publication_key,bit_or(flags) flags,bit_or(pdf_access_bits) mask,max(pdf_repositories) locations FROM selected GROUP BY year,publication_key\n ) SELECT year,CASE WHEN locations=0 THEN '0' WHEN locations=1 THEN '1' ELSE '2+' END pdf_locations,COUNT(DISTINCT publication_key) publications FROM pubs GROUP BY ALL;",
+    "unit": "deduplicated publication_key unless explicitly stated otherwise"
+  },
+  "taverne_years": {
+    "name": "Same-file open Taverne evidence by year",
+    "sql": "WITH selected AS (SELECT * FROM v2_memberships WHERE $WHERE), pubs AS (\n SELECT year,publication_key,bit_or(flags) flags,bit_or(pdf_access_bits) mask,max(pdf_repositories) locations FROM selected GROUP BY year,publication_key\n ) SELECT year,COUNT(DISTINCT publication_key) publications,COUNT(DISTINCT publication_key) FILTER(WHERE flags&4096<>0) open_taverne_pdf FROM pubs GROUP BY year;",
+    "unit": "deduplicated publication_key unless explicitly stated otherwise"
+  },
+  "access_institutions": {
+    "name": "Attached-PDF access combinations by institution_key",
+    "sql": "WITH selected AS (SELECT * FROM v2_memberships WHERE $WHERE), pubs AS (\n SELECT institution_key,publication_key,bit_or(flags) flags,bit_or(pdf_access_bits) mask,max(pdf_repositories) locations FROM selected GROUP BY institution_key,publication_key\n ) SELECT institution_key,mask,COUNT(DISTINCT publication_key) publications FROM pubs GROUP BY institution_key,mask;",
+    "unit": "deduplicated publication_key unless explicitly stated otherwise"
+  },
+  "redundancy_institutions": {
+    "name": "Full-snapshot PDF location groups by institution_key",
+    "sql": "WITH selected AS (SELECT * FROM v2_memberships WHERE $WHERE), pubs AS (\n SELECT institution_key,publication_key,bit_or(flags) flags,bit_or(pdf_access_bits) mask,max(pdf_repositories) locations FROM selected GROUP BY institution_key,publication_key\n ) SELECT institution_key,CASE WHEN locations=0 THEN '0' WHEN locations=1 THEN '1' ELSE '2+' END pdf_locations,COUNT(DISTINCT publication_key) publications FROM pubs GROUP BY ALL;",
+    "unit": "deduplicated publication_key unless explicitly stated otherwise"
+  },
+  "taverne_institutions": {
+    "name": "Same-file open Taverne evidence by institution_key",
+    "sql": "WITH selected AS (SELECT * FROM v2_memberships WHERE $WHERE), pubs AS (\n SELECT institution_key,publication_key,bit_or(flags) flags,bit_or(pdf_access_bits) mask,max(pdf_repositories) locations FROM selected GROUP BY institution_key,publication_key\n ) SELECT institution_key,COUNT(DISTINCT publication_key) publications,COUNT(DISTINCT publication_key) FILTER(WHERE flags&4096<>0) open_taverne_pdf FROM pubs GROUP BY institution_key;",
+    "unit": "deduplicated publication_key unless explicitly stated otherwise"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "version": "pascal-proposal-2026-12-09",
+  "source": "Theme3_Activity1_Dashboard_proposal_PB_v2_02-10-2026.pdf; updated 9 December 2026, page 4",
+  "partners": [
+    {"id":"vu","name":"Vrije Universiteit Amsterdam","repositories":["research.vu.nl"],"expected":"represented"},
+    {"id":"leiden","name":"Leiden University","repositories":[],"expected":"not represented"},
+    {"id":"delft","name":"TU Delft","repositories":[],"expected":"not represented"},
+    {"id":"wur","name":"Wageningen University & Research","repositories":[],"expected":"not represented"},
+    {"id":"kb","name":"Koninklijke Bibliotheek","repositories":[],"expected":"not applicable: no institutional repository/CRIS in this survey"},
+    {"id":"uva","name":"University of Amsterdam","repositories":["pure.uva.nl"],"expected":"represented"},
+    {"id":"surf","name":"SURF","repositories":[],"expected":"not applicable: no institutional repository/CRIS in this survey"},
+    {"id":"saxion","name":"Saxion University of Applied Sciences","repositories":[],"expected":"not represented"},
+    {"id":"amsterdamumc","name":"Amsterdam UMC (AMC / VUmc)","repositories":["pure.amsterdamumc.nl","research.vumc.nl"],"expected":"represented"},
+    {"id":"maastricht","name":"Maastricht University","repositories":["cris.maastrichtuniversity.nl"],"expected":"represented"},
+    {"id":"eindhoven","name":"Eindhoven University of Technology","repositories":["pure.tue.nl"],"expected":"represented"},
+    {"id":"tilburg","name":"Tilburg University","repositories":["pure.uvt.nl"],"expected":"represented"},
+    {"id":"twente","name":"University of Twente","repositories":["ris.utwente.nl"],"expected":"represented"},
+    {"id":"radboud","name":"Radboud University","repositories":[],"expected":"not represented"},
+    {"id":"utrecht","name":"Utrecht University","repositories":["research-portal.uu.nl"],"expected":"represented"},
+    {"id":"groningen","name":"University of Groningen","repositories":["pure.rug.nl"],"expected":"represented"},
+    {"id":"open","name":"Open University","repositories":["research.ou.nl"],"expected":"represented"},
+    {"id":"humanistic","name":"University of Humanistic Studies","repositories":["research.uvh.nl"],"expected":"represented"}
+  ]
+}

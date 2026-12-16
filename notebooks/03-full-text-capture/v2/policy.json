@@ -1,0 +1,22 @@
+{
+  "version":"theme3-file-evidence-v2.0.0",
+  "dashboard_version":"2.0",
+  "status":"candidate",
+  "primary_unit":"deduplicated scholarly publication_key",
+  "matching_definition":"theme3-publications-v9; unchanged",
+  "source_snapshot_id":740,
+  "source_run":"20261118T075724857675Z",
+  "source_harvest_month":"April 2026, as stated in Pascal's proposal; not an independently measured ingestion timestamp",
+  "default_scope":"DURF partner institutions; all available sources retained as a comparison preset",
+  "default_years":[2021,2025],
+  "copy_proxy":"Existing institutional PDF URL plus PDF MIME/extension evidence; publisher/DOI/external links excluded; unchanged from v1.1",
+  "preservation_verified":false,
+  "main_text_role_verified":false,
+  "publication_access_inferred":false,
+  "taverne_rule":"Any qualifying PDF file with a reported taverne licence marker AND explicit Open access on that same file; denominator all selected distinct publications",
+  "file_access_bits":{"Open access":1,"Closed access":2,"Embargoed":4,"Restricted":8,"Not reported":16,"Other reported label":32,"Metadata only (source)":64},
+  "licence_bits":{"CC BY":1,"CC BY-NC":2,"CC BY-ND":4,"CC BY-NC-SA":8,"CC BY-NC-ND":16,"CC BY-SA":32,"Public domain (reported)":64,"Taverne":128,"Not reported":256,"Other reported licence":512,"CC type unspecified":1024},
+  "decisions_confirmed_on":"2026-12-15",
+  "confirmed_by_user":["Use deduplicated scholarly publications; registered is different wording, not a change of counting grain","Preserve previous file-copy proxy and flag its limitations","Reuse the retained snapshot; source data has not changed","Reusable and inspectable logic and calculation harnesses"],
+  "excluded_candidate":"STORYBOARD-v1.1.1.md; explicitly not considered"
+}

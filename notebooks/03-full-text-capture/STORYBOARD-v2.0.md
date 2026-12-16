@@ -1,0 +1,107 @@
+# Theme 3 dashboard storyboard · v2.0 candidate
+
+Status: local candidate, updated 16 December 2026. Requirement source: Pascal Braak's proposal, internally updated9 December2026. The v1.1.1 review candidate is explicitly excluded. Published v1.1 and its latest redirect remain unchanged pending review. The calculation changes and requirements mapping are documented in `docs/theme-3-v2-data-setup.md` and `docs/theme-3-v2-requirements-traceability.md`.
+
+## Decisions and purpose
+
+The user confirmed: count deduplicated scholarly publications (registered is different wording); retain exactly the institutional-PDF copy proxy and caveats from v1.1; reuse snapshot740; make the logic reusable and inspectable. Do not switch primary measures to raw source-record counts or reharvest.
+
+Keep the original question: **How much of our research has an institutional copy?** This is an indicative proof of concept for DURF partners, not a verified national preservation inventory. The five stories remain baseline/gaps, redundancy, attached-file access, Taverne and publishers.
+
+## Selection and evidence boundary
+
+Start with represented DURF partners, as the proposal requests. A clearly labelled **All available sources (v1.1 scope)** preset restores the old comparison population. The same source snapshot underlies both; a changed source selection is not a data refresh. Amsterdam UMC's AMC and VUmc endpoints form one institution for institutional analysis, while repository-location counts retain separate endpoints and their limitations.
+
+Default years remain2021–2025. Institution, publication-type and year controls remain on the left with Select all, Clear and Reset. Added file-access and Taverne controls select publications meeting that evidence condition; they retain all selected records/files of those publications. A publication with both open and embargoed PDFs can therefore qualify for the open-file filter and still appear in the multiple-file-report group. This is explicit in the view definitions.
+
+Snapshot740 and matching definition theme3-publications-v9 are unchanged. DOI-first matching, the title/year/full-surname-list fallback, incomplete-identity flags, original type exclusions and the institutional PDF host/MIME/extension rules are unchanged. A missing PDF link does not establish that no file exists. Main-text role, public download, permanent preservation and independence of repository systems are not verified. Other file formats stay supporting evidence; they do not enter the PDF-copy numerator.
+
+Source harvest is reported asApril2026 in the proposal. Display that separately from the retained extraction date and the new calculation date. Source-record datestamps are not ingestion timestamps.
+
+## Presentation contract
+
+Reuse the shared DURF design system and existing blue/amber PDF evidence semantics. Do not implement the excluded v1.1.1 red/green, Sankey or copy-action-list proposals. Each section repeats scope and release version, with SQL and embed controls. Percentage bars share a0–100% scale, start at the same position, and retain counts and own-group denominators. Highlights use labels and weight, with no decorative outlines/circles. No findings or percentage thresholds are hardcoded.
+
+Totals appear first; institution, type and year detail is progressively disclosed. Every section supports expandable institutional and publication-year analysis; those subgroup totals can overlap across shared publications. Avoid eagerly rendering thousands of hidden publisher rows/options. Global and local filters, source SQL and provenance must agree.
+
+## 1. Baseline and gaps
+
+Reader question: how many selected scholarly publications have an institutional PDF link?
+
+Lead immediately below the page question with the missing-PDF percentage, before the explanatory text. Keep its missing-publication numerator and all-selected distinct-publication denominator unchanged; show the supporting n / N, active selection and compact evidence caveat. This restores v1.1’s opening emphasis without changing its math. Empty selections show a dash, never a manufactured zero.
+
+Keep the gap-led title, overall PDF bar and directly labelled with/without counts and percentages in the main view. The complete three-figure reconciliation remains under the clearly labelled methods control. Keep the overall publication-year chart visible; highlight the year with the largest missing count while bar lengths show the cohort's missing percentage. Cohorts are not deposit-progress timelines; conflicting reported years can produce overlap.
+
+Like-for-like all-source check:268,873 publications,180,527 with PDFs,88,346 without PDFs. Default partner selection:230,901 publications,154,395 with PDFs,76,506 without PDFs. These differences are entirely selection scope, not a changed harvest or deduplication rule.
+
+Institution comparison deduplicates across that institution's selected endpoints. Source-record volume, metadata duplication and incomplete-DOI counts appear in the audit controls rather than replacing scholarly-publication headlines. A coverage control lists all18 project partners:11 represented,5 missing,2 not applicable. Missing partners includeLeiden,TU Delft,WUR,Saxion andRadboud; KB andSURF are not applicable, not zero-output institutions.
+
+## 2. Redundancy
+
+Reader question: how many selected publications have PDF evidence across0,1 or2+ repository endpoints?
+
+Retain the v1.1 all-snapshot location scope for the selected publication population. Explain both the resilience motivation and the limits: locations are not verified identical files or independent preservation systems. Keep the selected-record versus full-snapshot bridge visible and inspectable.
+
+All-source comparison:16,396 publications have2+ PDF locations;88,238 have none anywhere in the snapshot;108 lack a PDF in selected records but have PDF evidence outside the selected year/type/repository scope. Do not add institution counts into a national unique total.
+
+## 3. Access on attached PDFs
+
+Reader question from the proposal: what access is reported for the files attached to registered publications?
+
+Use **file-level access**, never the publication record's access field as a substitute. Retain the publication field separately in the audit database. Every PDF-bearing scholarly publication is counted once by the exact combination of access reports across its selected institutional PDFs. Show Open access, Closed access, Embargoed, Restricted, Not reported, and Other/multiple reports as directly labelled horizontal bars in the main view. Expand the exact combinations and count table. Publication counts sum to PDF-bearing publications; source attachment-entry counts remain separately labelled diagnostics.
+
+The main finding states the percentage of PDF-bearing publications with only Open access file labels. Outside the table, show how many selected publications have no PDF evidence and therefore no file access to assess. Missing files must never be inferred as Closed. Zero explicit Closed/Restricted file labels describes the supplied fields, not the real-world absence of such files.
+
+All-source result:149,629 publications have only Open access PDF labels,28,010 only Embargoed labels,2,888 both. There are88,346 publications without a selected PDF; they are outside the file-access denominator. Default partner result:126,128 open-only,26,039 embargoed-only,2,228 mixed;76,506 without a PDF.
+
+Optional licence view uses all reported licences of all qualifying PDFs. Show exclusive publication-level combinations of CC types, Taverne, unreported and other licence categories, plus exact source licence codes at clearly labelled PDF-entry grain. No licence and unspecified do not imply absence of rights or establish legal openness.
+
+## 4. Taverne mechanism
+
+Reader question: how many selected scholarly publications have an institutional PDF explicitly reported open under Taverne?
+
+Require a Taverne marker and an explicit Open access report **on the same qualifying PDF**. Inspect all licences of all files. A marked embargoed PDF and a different unmarked open PDF must not satisfy this measure. Count each scholarly publication once; denominator is all selected scholarly publications.
+
+All-source result:19,829 /268,873 =7.4% have a PDF with both reports.47,010 have a PDF carrying a Taverne marker regardless of access;27,181 have no marked PDF explicitly reported open. Default partner result:16,873 /230,901 =7.3%;42,026 marked PDFs regardless of access. Keep both counts available in the explicitly labelled Taverne methods control, with the possible stale/incomplete/inconsistent metadata explanation. The main chart retains the reported-evidence qualification. Neither proves actual closed access or non-use of Taverne.
+
+Retain the v1.1 first-file/first-licence marker result as a labelled comparison, not the new headline. Neither reported file-level openness nor the licence marker is a live legal/access verification. Add institutional and publication-year detail.
+
+## 5. Publishers
+
+Keep overall unique-publication publisher gaps, followed by institutional detail. Rank overall by missing count; show each publisher's own missing percentage, direct missing/total counts and clear count-rank labels for leaders. Put leaders in publication-share/gap-share context. Use the whole selected population for those shares, including missing/conflicting attribution in the denominators.
+
+Institutions deduplicate locally and order publisher detail by total publication volume. Publisher-year controls remain local to the view, with search, exact publisher/year selection, reset and50-row pagination. Changing the displayed page never changes denominators. Show all eligible publisher groups through the detail controls. Unassigned and conflicting publisher records remain in overall totals and are separately flagged; no substring-based parent inference.
+
+## Reusable data setup and acceptance
+
+The new pipeline attaches the unchanged baseline read-only. File licence tokens, file facts, record-to-file evidence, record facts, membership profiles and the PDF-entry cube are separate named stages. Raw source and matching projections are not copied again. Every stage retains SQL, row counts and hashes; materialised tables live in an inspectable run database. The metric registry supplies both local audit queries and complete DuckLake CTE queries.
+
+Every run retains its source snapshot/run/hash, policy and partner-map versions, code snapshots, SQL, checks, metric numerators/denominators and output hashes. Failed attempts retain failed manifests. A resumed build must reject changed source, policy or fact SQL. Provenance exports include the exact current filters and result groups.
+
+Validate independently against raw source fields, not only the derived output. Required cases include repeated records, multiple repositories, different file access, a second-file/second-licence Taverne marker, cross-file false-positive prevention, non-PDF/external exclusion, missing access, missing licences, explicit Closed/Restricted, same-publication duplicates and empty selections. Preserve the v1.1 all-source baseline totals exactly. File-access groups and licence groups must reconcile to their PDF-bearing publication denominator; open Taverne is a subset of marked PDFs, which is a subset of all observed PDFs.
+
+The proposal's partner-feedback timeline is displayed as project context: review in earlyJanuary2027, presentation at endJanuary, feedback evaluation by endFebruary. Data-repair timing and BROCCOLI migration remain open project decisions. No migration or source refresh is implied by this candidate.
+
+v2.0 denotes a new analysis contract and storyboard, not better source data. Published v1.1 and its stable latest link remain intact while this candidate is reviewed. Publication requires a separate release step with version-pinned artifacts and an aligned storyboard.
+
+## Presentation revision · 16 December 2026
+
+Restored the opening missing-PDF percentage in the v2.0 candidate. All-source selection remains 88,346 / 268,873 = 32.9%; partner default remains 76,506 / 230,901 = 33.1%. Source, matching, PDF eligibility and metric SQL are unchanged. The new build attempt retains the previous presentation and validation evidence. The user then chose a single-page story with all main charts visible, left-hand filters and expandable methods. The agreed layout is recorded in `docs/theme-3-v2-ux-options.md`.
+
+## Agreed single-page layout · 16 December 2026
+
+All main charts remain in the page: overall copy coverage, publication-year gaps, redundancy, attached-PDF access, Taverne and publisher gaps. No tab or institution-only mode replaces the overall story. The existing controls remain on the left; institution/type option panels are proper expandable filters.
+
+Each section leads with its dynamic takeaway and directly labelled visual. Keep only the qualifications needed to interpret it: publication-year cohorts at one snapshot, full-snapshot repository-location scope, file-access denominator and unassessable no-PDF publications, same-file Taverne evidence, and publisher attribution gaps. Move long definitions, reconciliation, source diagnostics and SQL into each section’s clearly labelled “How counted … methods & SQL” control. Supporting institutional/year/type tables remain under “Explore…” controls. Full lineage and calculation downloads remain under the final full-methodology control.
+
+Keep a prominent incomplete-data/work-in-progress banner above the charts. Always list the active selected institutions and missing DURF partners outside collapsed controls; update the selected list with filters. Show that 11 of 16 applicable partners are represented. Source dates, endpoint details and the full partner table can expand from that banner. Preserve the same banner and scope in embedded charts.
+
+No snapshot, metric definition, matching, PDF eligibility, filter selection or denominator changes accompany this presentation revision.
+
+## Metric governance and whitespace revision · 16 December 2026
+
+The metric register is the source for method-panel definitions, units, numerators, denominators and decision status. The historical Taverne-marker share among PDF-bearing publications and the v2 reported-open Taverne share of all publications are separate metric IDs. The v2 Taverne replacement headline is explicitly provisional; technical checks are not user approval. Count definitions remain unchanged in this revision.
+
+Data snapshot, rule/metric versions, active selection and dashboard release are retained independently in every governed build ledger. Refresh comparisons hold years, institutions and types fixed; changed coverage is listed separately. Four-cell replay distinguishes data effects and aggregation-rule effects only where the retained fact-building rules are compatible. Changed facts or missing source fields require an explicit rebuild or an unavailable comparison, never an invented delta.
+
+On wider screens each section places the takeaway, scope and chart in the wider left column; Embed, Explore and method expansions occupy a quieter right column. Larger section gaps, chart-row spacing, line height and an unboxed methods area preserve whitespace. At narrower widths the detail column follows the chart; the global filters stay on the left until the mobile layout. All main charts and the prominent coverage/incomplete-data warning remain in one page.
