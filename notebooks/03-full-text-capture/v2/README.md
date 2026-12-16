@@ -1,6 +1,6 @@
-# Theme 3 v2.0 candidate
+# Theme 3 v2.0
 
-The primary unit is a deduplicated scholarly publication. Snapshot 740, publication matching and the institutional-PDF proxy stay unchanged. File access and Taverne use individual attachment evidence. This local candidate does not change the live v1.1 release or its redirect.
+The primary unit is a deduplicated scholarly publication. Snapshot 740, publication matching and the institutional-PDF proxy stay unchanged. File access and Taverne use individual attachment evidence. The stable dashboard link redirects to v2.0; the versioned v1.1 release remains unchanged.
 
 Open `../../../exports/DURF_Theme3_Dashboard_v2.0.html` for the standalone dashboard, or `../static-v2.0.html` for the page using shared online DURF assets. Storyboard: `../STORYBOARD-v2.0.md`. Full setup and before/after comparison: `../../../docs/theme-3-v2-data-setup.md`. Requirement mapping: `../../../docs/theme-3-v2-requirements-traceability.md`.
 
@@ -17,7 +17,7 @@ python3 notebooks/03-full-text-capture/v2/probe/seal_validation.py
 
 A normal build creates a new run under `data/requirements-v2/runs/`. The parent source is attached read-only and its recorded input checksums are verified. Named tables/views, SQL, metric reports, code/policy/storyboard snapshots and checks remain inspectable. `data/requirements-v2/latest.json` identifies the successful build, not a validation approval. `verification/validation-manifest.json` seals the passing verification artifacts for the exact built HTML and code.
 
-To regenerate presentation from unchanged derived facts, use `build.py --resume-run <run-path>`. Changed fact SQL, policy, partner map or parent database requires a new run. Earlier build-attempt manifests and input snapshots remain retained. Do not edit the stable redirect or v1.1 page as part of this candidate build.
+To regenerate presentation from unchanged derived facts, use `build.py --resume-run <run-path>`. Changed fact SQL, policy, partner map or parent database requires a new run. Earlier build-attempt manifests and input snapshots remain retained. Builds regenerate the versioned v2 page; release promotion separately updates the stable redirect and current storyboard. Keep the versioned v1.1 page and storyboard unchanged.
 
 `make_registry.py` is the authoritative metric SQL registry; `metric-definitions.json` is generated. `model.js` computes the same metrics for active filters. The independent raw-field references do not use the new evidence flags; deliberate fixtures check semantic false positives. `verify_client_sql.py` runs the exact queries exposed by the UI and compares every metric against the client calculations, including publication-cohort filters.
 
@@ -72,3 +72,7 @@ Read-only reproducible diagnostics:
 See docs/theme-3-copy-access-redundancy-audit.md for counts and limits. These diagnostics preserve exact SQL/results in the run verification folder.
 
 Taverne annual detail has an institution-name search and an explicit year column, with one distinct-publication row per institution/year. Local search is preserved in SQL, embeds and calculation downloads; global filters still determine the available population. Verify the detail embed with `node notebooks/03-full-text-capture/v2/probe/test_detail_embed.mjs taverne` before executing SQL reconciliation and sealing. Source references independently reconstruct annual institution counts from same-file raw Taverne/access evidence.
+
+## Stable latest-version link
+
+`static.html` is the mutable latest-release redirect, published as `03-full-text-capture.html`. It points to the pinned v2.0 page, preserving query parameters and fragments. The current STORYBOARD.md matches STORYBOARD-v2.0.md. Test redirect routing, fallbacks and storyboard alignment with `node notebooks/03-full-text-capture/v2/probe/test_latest_redirect.mjs`; run that check before sealing release validation. Future release promotions must update this pointer and current storyboard together, while retaining historical versioned files.

@@ -1,6 +1,6 @@
-# Theme 3 dashboard storyboard · v2.0 candidate
+# Theme 3 dashboard storyboard · v2.0
 
-Status: local candidate, updated 16 December 2026. Requirement source: Pascal Braak's proposal, internally updated9 December2026. The v1.1.1 review candidate is explicitly excluded. Published v1.1 and its latest redirect remain unchanged pending review. The calculation changes and requirements mapping are documented in `docs/theme-3-v2-data-setup.md` and `docs/theme-3-v2-requirements-traceability.md`.
+Status: current v2.0 release; baseline under review. Updated 16 December 2026. Requirement source: Pascal Braak's proposal, internally updated9 December2026. The v1.1.1 review candidate is explicitly excluded. The default dashboard link redirects to v2.0; the versioned v1.1 dashboard and storyboard remain unchanged. The calculation changes and requirements mapping are documented in `docs/theme-3-v2-data-setup.md` and `docs/theme-3-v2-requirements-traceability.md`.
 
 ## Decisions and purpose
 
@@ -80,9 +80,9 @@ Every run retains its source snapshot/run/hash, policy and partner-map versions,
 
 Validate independently against raw source fields, not only the derived output. Required cases include repeated records, multiple repositories, different file access, a second-file/second-licence Taverne marker, cross-file false-positive prevention, non-PDF/external exclusion, missing access, missing licences, explicit Closed/Restricted, same-publication duplicates and empty selections. Preserve the v1.1 all-source baseline totals exactly. File-access groups and licence groups must reconcile to their PDF-bearing publication denominator; open Taverne is a subset of marked PDFs, which is a subset of all observed PDFs.
 
-The proposal's partner-feedback timeline is displayed as project context: review in earlyJanuary2027, presentation at endJanuary, feedback evaluation by endFebruary. Data-repair timing and BROCCOLI migration remain open project decisions. No migration or source refresh is implied by this candidate.
+The proposal's partner-feedback timeline is displayed as project context: review in earlyJanuary2027, presentation at endJanuary, feedback evaluation by endFebruary. Data-repair timing and BROCCOLI migration remain open project decisions. No migration or source refresh is implied by this release.
 
-v2.0 denotes a new analysis contract and storyboard, not better source data. Published v1.1 and its stable latest link remain intact while this candidate is reviewed. Publication requires a separate release step with version-pinned artifacts and an aligned storyboard.
+v2.0 denotes a new analysis contract and storyboard, not better source data. The versioned v1.1 page remains intact. The stable latest link now redirects to the version-pinned v2.0 page; this current storyboard and STORYBOARD-v2.0.md are aligned.
 
 ## Presentation revision · 16 December 2026
 
@@ -149,3 +149,9 @@ Remove the publication-type search. Show the first four checkbox choices and a c
 ## Discoverable institution choices · 16 December 2026
 
 Replace the institution list's internal scrollbar with the same More/Show fewer disclosure used for publication types. Initially display four institution checkboxes and “More · show all 11 institutions” (number follows the data). Keep institution search; searching reveals every matching choice without a hidden internal scroll or a further disclosure step. Expanding/collapsing/searching does not itself change selection or metrics. Select all, Clear and selection summary remain. The sidebar itself can scroll naturally when expanded lists exceed screen height.
+
+## Current-release deployment · 16 December 2026
+
+Use the existing static-page deployment convention: `static-v2.0.html` publishes as `03-full-text-capture-v2.0.html`, and `static.html` publishes as the stable `03-full-text-capture.html` redirect. Its latest-release marker, script, no-JavaScript fallback and manual link all target v2.0. Redirects preserve query parameters and fragments so saved filter selections and embeds keep working. Local `static.html` redirects to the sibling `static-v2.0.html`.
+
+STORYBOARD.md is the current storyboard and matches STORYBOARD-v2.0.md. Keep static-v1.1.html and STORYBOARD-v1.1.md unchanged at their versioned paths. A deployment promotion changes the latest pointer and release labels, not snapshot 740, metric definitions, deduplication, denominators or source-quality caveats. Technical release status does not resolve the separately recorded provisional Taverne definition.

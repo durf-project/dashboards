@@ -11,15 +11,16 @@ def sha(p):
 manifest=json.loads((run/'manifest.json').read_text());assert manifest['status']=='complete'
 assert all(c['passed'] for c in manifest['checks'])
 assert all(c['passed'] for c in manifest['source_integrity_checks'])
-reports={name:json.loads((out/name).read_text()) for name in ['verification.json','client-sql-verification.json','ui-verification.json','governance-verification.json','source-access-verification.json','detail-embed-publisher.json','detail-embed-licences.json','detail-embed-taverne.json']}
+reports={name:json.loads((out/name).read_text()) for name in ['verification.json','client-sql-verification.json','ui-verification.json','governance-verification.json','source-access-verification.json','detail-embed-publisher.json','detail-embed-licences.json','detail-embed-taverne.json','latest-redirect-verification.json']}
 assert all(c['passed'] for c in reports.values())
 for name,expected in manifest['code_hashes'].items():
  p=root/'v2'/name
  if p.exists():assert sha(p)==expected,'Built code has changed: '+name
 assert sha(root/'static-v2.0.html')==manifest['html_sha256'],'HTML changed after build'
 assert sha(root/'STORYBOARD-v2.0.md')==manifest['code_hashes']['STORYBOARD-v2.0.md']
-# Guard the immutable public artifacts and latest redirect.
-protected=['static.html','static-v1.1.html','STORYBOARD.md','STORYBOARD-v1.1.md']
+assert (root/'STORYBOARD.md').read_bytes()==(root/'STORYBOARD-v2.0.md').read_bytes(),'Current storyboard is not aligned with v2.0'
+# Guard immutable versioned history; current release pointers may advance.
+protected=['static-v1.1.html','STORYBOARD-v1.1.md']
 protected_hashes={}
 for name in protected:
  relative=str((root/name).relative_to(repo));head=subprocess.check_output(['git','show','HEAD:'+relative],cwd=repo);assert hashlib.sha256(head).hexdigest()==sha(root/name),name+' differs from committed v1.1';protected_hashes[name]=sha(root/name)
