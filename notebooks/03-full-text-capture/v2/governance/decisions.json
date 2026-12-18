@@ -110,6 +110,19 @@
         "multi_repository_pdf_share",
         "redundancy institution/year views"
       ]
+    },
+    {
+      "id": "D009",
+      "date": "2026-12-18",
+      "status": "confirmed",
+      "agreed_by": "User, explicit conversation instruction",
+      "decision": "Show PDF presence within each source publication-access category. Collapse repeated records for the same publication/category across or within institutions. Allow one publication to contribute to different categories; use only PDF evidence from the records reporting that category. Keep overall totals distinct.",
+      "evidence": "record X is recorded as open access at the VU and embargoed at Maastricht, each counts in its category; ten repeated VU Open access records count once",
+      "applies_to": [
+        "source_access_pdf_coverage",
+        "access charts",
+        "source_access_pdf_share"
+      ]
     }
   ]
 }

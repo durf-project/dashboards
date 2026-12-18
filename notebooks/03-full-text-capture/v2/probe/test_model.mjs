@@ -25,6 +25,7 @@ for(const ref of references){
  if(ref.name==='unknown_years'){s.from=0;s.to=0;s.unknownYear=true;}
  const entries=M.fileEntries(data.file_cube,s,new Set(t.pubs.keys()));
  assert.equal(entries.total,ref.results.entries.rows[0][0],ref.name+' file entries');
+ assert.deepEqual(M.accessPdf(rows,s).map(c=>[c.bit,c.publications,c.withPdf,c.withoutPdf]).sort((a,b)=>a[0]-b[0]),ref.results.source_access_pdf.rows,ref.name+' raw record/file access PDF coverage');
  const annual=M.grouped(rows,r=>JSON.stringify([data.repo_organisation[r[1]],r[2]]),data).map(g=>{const [org,year]=JSON.parse(g.key);return[data.organisations[org][0],year,g.total,g.openTavernePdf];});assert.deepEqual(annual.map(r=>JSON.stringify(r)).sort(),ref.results.taverne_institution_years.rows.map(r=>JSON.stringify(r)).sort(),ref.name+' raw annual institution Taverne');
  assert.equal(t.total,t.pdf+t.missing);assert.equal(t.pdfCopies[0],0);assert.equal(t.pdfCopies[1]+t.pdfCopies[2],t.pdf);assert.equal([...t.fileAccess.values()].reduce((a,b)=>a+b,0),t.total);
 }
@@ -35,6 +36,7 @@ for(const [name,change]of [['all',()=>{}],['partners',s=>s.repositories=new Set(
  for(const [key,col]of [['years',2],['types',3],['institutions',r=>data.repo_organisation[r[1]]]])expected[key]=M.grouped(rows,col,data).map(g=>[key==='types'?data.types[g.key]:key==='institutions'?data.organisations[g.key][0]:g.key,g.total,g.pdf]);
  expected.publisher_detail=t.publishers.map(p=>[p.key,p.total,p.missing,...[1,4,2,8,0].map(bit=>s.recordAccess.has(bit)?p.accessCounts[bit]:0)]);expected.file_licence_codes=[...entry.licenceCodes];
  expected.taverne_institution_years=M.grouped(rows,r=>JSON.stringify([data.repo_organisation[r[1]],r[2]]),data).map(g=>{const [org,year]=JSON.parse(g.key);return[data.organisations[org][0],year,g.total,g.openTavernePdf];});
+ expected.source_access_pdf=M.accessPdf(rows,s).map(c=>[c.bit,c.publications,c.withPdf,c.withoutPdf]);for(const[mode,suffix]of [['institution','institutions'],['year','years']])expected['source_access_pdf_'+suffix]=M.accessPdfGroups(rows,data,s,mode).map(c=>[mode==='institution'?data.organisations[c.key][0]:c.key,c.bit,c.publications,c.withPdf,c.withoutPdf]);
  expected.publisher_years=M.grouped(rows,2,data).flatMap(y=>y.publishers.map(p=>[y.key,p.key,p.total,p.missing]));
  for(const[suffix,col]of [['years',2],['institutions',r=>data.repo_organisation[r[1]]]]){const groups=M.grouped(rows,col,data),key=g=>suffix==='years'?g.key:data.organisations[g.key][0];expected['access_'+suffix]=groups.flatMap(g=>[...g.fileAccess].map(([mask,n])=>[key(g),mask,n]));expected['redundancy_'+suffix]=groups.flatMap(g=>g.pdfCopies.map((n,i)=>[key(g),i===2?'2+':String(i),n]).filter(([, ,n])=>n));expected['taverne_'+suffix]=groups.map(g=>[key(g),g.total,g.openTavernePdf]);}
  const reports=M.accessReports(rows,data,s);expected.source_access_counts=[...reports.counts];expected.source_access_quality=[[reports.publications,reports.pairs,reports.multiple,reports.cross,reports.within]];

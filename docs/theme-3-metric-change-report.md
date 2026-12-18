@@ -1,6 +1,6 @@
 # Theme 3 data and rule change report
 
-Build: 20261216T210108719273Z. Data snapshot: 740. Ruleset: theme3.analysis 2.3.0.
+Build: 20261218T121857618703Z. Data snapshot: 740. Ruleset: theme3.analysis 2.4.0.
 
 ## Current scope and denominators
 

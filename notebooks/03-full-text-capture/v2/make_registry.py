@@ -46,6 +46,11 @@ def registry():
  SELECT publication_key,COUNT(*) institutions,COUNT(DISTINCT reported_types) different_sets,bool_or(len(reported_types)>1) within_institution FROM org_types GROUP BY publication_key
  ), pair_counts AS (SELECT publication_key,COUNT(DISTINCT access_bit) accesses FROM selected WHERE access_bit IN ($ACCESS_TYPES) GROUP BY publication_key)
  SELECT COUNT(DISTINCT p.publication_key) publications,coalesce(SUM(c.accesses),0) access_counts,COUNT(DISTINCT p.publication_key) FILTER(WHERE c.accesses>1) multiple_access,COUNT(DISTINCT p.publication_key) FILTER(WHERE p.institutions>1 AND p.different_sets>1) cross_institution,COUNT(DISTINCT p.publication_key) FILTER(WHERE p.within_institution) within_institution FROM per_pub p JOIN pair_counts c USING(publication_key);''')
+ for suffix,dimension in [('',None),('_institutions','institution_key'),('_years','year')]:
+  dims=(dimension+',') if dimension else ''
+  queries['source_access_pdf'+suffix]=('Institutional PDF evidence within each source-reported publication access category'+(' by '+dimension if dimension else ''),"""WITH selected AS (SELECT * FROM v2_memberships WHERE $WHERE), category_publications AS (
+ SELECT """+dims+"""access_bit,publication_key,bool_or(flags&1<>0) pdf FROM selected WHERE access_bit IN ($ACCESS_TYPES) GROUP BY """+dims+"""access_bit,publication_key
+ ) SELECT """+dims+"""access_bit,COUNT(DISTINCT publication_key) publications,COUNT(DISTINCT publication_key) FILTER(WHERE pdf) with_pdf,COUNT(DISTINCT publication_key) FILTER(WHERE NOT pdf) no_pdf FROM category_publications GROUP BY """+dims+"""access_bit ORDER BY """+dims+"""access_bit;""")
  queries['taverne_institution_years']=('Annual Taverne counts within each institution; local institution search preserves global filters',"""WITH selected AS (SELECT * FROM v2_memberships WHERE $WHERE), pubs AS (
  SELECT institution_key,year,publication_key,bit_or(flags) flags FROM selected GROUP BY institution_key,year,publication_key
  ) SELECT institution_key,year,COUNT(DISTINCT publication_key) publications,COUNT(DISTINCT publication_key) FILTER(WHERE flags&4096<>0) open_taverne_pdf FROM pubs GROUP BY institution_key,year ORDER BY institution_key,year;""")

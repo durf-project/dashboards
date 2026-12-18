@@ -1,6 +1,6 @@
-# Theme 3 v2.0
+# Theme 3 v2.1
 
-The primary unit is a deduplicated scholarly publication. Snapshot 740, publication matching and the institutional-PDF proxy stay unchanged. File access and Taverne use individual attachment evidence. The stable dashboard link redirects to v2.0; the versioned v1.1 release remains unchanged.
+The primary unit is a deduplicated scholarly publication. Snapshot 740, publication matching and the institutional-PDF proxy stay unchanged. File access and Taverne use individual attachment evidence. The stable dashboard link redirects to v2.1; the versioned v1.1 release remains unchanged.
 
 Open `../../../exports/DURF_Theme3_Dashboard_v2.0.html` for the standalone dashboard, or `../static-v2.0.html` for the page using shared online DURF assets. Storyboard: `../STORYBOARD-v2.0.md`. Full setup and before/after comparison: `../../../docs/theme-3-v2-data-setup.md`. Requirement mapping: `../../../docs/theme-3-v2-requirements-traceability.md`.
 
@@ -75,4 +75,8 @@ Taverne annual detail has an institution-name search and an explicit year column
 
 ## Stable latest-version link
 
-`static.html` is the mutable latest-release redirect, published as `03-full-text-capture.html`. It points to the pinned v2.0 page, preserving query parameters and fragments. The current STORYBOARD.md matches STORYBOARD-v2.0.md. Test redirect routing, fallbacks and storyboard alignment with `node notebooks/03-full-text-capture/v2/probe/test_latest_redirect.mjs`; run that check before sealing release validation. Future release promotions must update this pointer and current storyboard together, while retaining historical versioned files.
+`static.html` is the mutable latest-release redirect, published as `03-full-text-capture.html`. It points to the pinned v2.1 page, preserving query parameters and fragments. The current STORYBOARD.md matches STORYBOARD-v2.1.md. Test redirect routing, fallbacks and storyboard alignment with `node notebooks/03-full-text-capture/v2/probe/test_latest_redirect.mjs`; run that check before sealing release validation. Future release promotions must update this pointer and current storyboard together, while retaining historical versioned files.
+
+## v2.1: publication access crossed with PDF presence
+
+The main access chart now uses distinct publication/access-category counts with same-category record PDF linkage. Repeated records collapse; cross-category reports can overlap. Attached-file access labels are separate diagnostics behind methods. Headline totals and all other metrics are unchanged. D009, metric source_access_pdf_coverage 1.0.0, register 1.4.0, ruleset 2.4.0. Raw attached-file references and deliberate ten-duplicate/cross-label fixtures verify the relationship. v2.0 artifacts remain frozen.

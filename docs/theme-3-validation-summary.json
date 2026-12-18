@@ -2,14 +2,14 @@
   "passed": true,
   "source_snapshot": 740,
   "run_id": "20261216T121130027741Z",
-  "build_attempt_id": "20261216T210108719273Z",
-  "validated_at_utc": "2026-12-16T21:02:27.530560+00:00",
-  "dashboard": "notebooks/03-full-text-capture/static-v2.0.html",
-  "dashboard_sha256": "a9b3bb22a5cd1e03bf932f9327dd9fc4317113042c34621fb3a62f7a45674a17",
-  "storyboard": "notebooks/03-full-text-capture/STORYBOARD-v2.0.md",
-  "storyboard_sha256": "303ea5a6719c89ecf34cf6557c16f7a2ae21ef88b116805a5d9136a9baea3922",
-  "metric_register_version": "1.3.0",
-  "ruleset_version": "2.3.0",
+  "build_attempt_id": "20261218T121857618703Z",
+  "validated_at_utc": "2026-12-18T12:20:01.838228+00:00",
+  "dashboard": "notebooks/03-full-text-capture/static-v2.1.html",
+  "dashboard_sha256": "5c963f33431bcb0c4f37dd78f5f5727720b11d9c68cfecf05833c56451705017",
+  "storyboard": "notebooks/03-full-text-capture/STORYBOARD-v2.1.md",
+  "storyboard_sha256": "a37a0c69f5dda41a47d626a611cf6466c36e4b5ca27ee5fcf00c827c40e0bed7",
+  "metric_register_version": "1.4.0",
+  "ruleset_version": "2.4.0",
   "source_integrity_checks": 23,
   "build_invariants": 8,
   "independent_source_selections": [
@@ -20,7 +20,7 @@
     "unknown_years",
     "empty"
   ],
-  "client_sql_comparisons": 291,
+  "client_sql_comparisons": 327,
   "dom_checks": 40,
   "governance_checks": 9,
   "detail_embeds": [
@@ -39,8 +39,52 @@
     "one_partner_repository_among_pdf": 144127,
     "two_or_more_partner_repositories_among_pdf": 10268
   },
-  "current_release": "2.0",
-  "default_link_redirects_to": "03-full-text-capture-v2.0.html",
-  "redirect_cases": 6,
-  "current_storyboard_matches_versioned": true
+  "current_release": "2.1",
+  "default_link_redirects_to": "03-full-text-capture-v2.1.html",
+  "redirect_cases": 9,
+  "current_storyboard_matches_versioned": true,
+  "protected_versions": [
+    "1.1",
+    "2.0"
+  ],
+  "access_category_pdf_counts": {
+    "columns": [
+      "access_bit",
+      "publications",
+      "with_pdf",
+      "no_pdf"
+    ],
+    "rows": [
+      [
+        0,
+        80826,
+        0,
+        80826
+      ],
+      [
+        1,
+        128630,
+        128369,
+        261
+      ],
+      [
+        2,
+        3,
+        3,
+        0
+      ],
+      [
+        4,
+        27808,
+        27761,
+        47
+      ],
+      [
+        8,
+        15306,
+        0,
+        15306
+      ]
+    ]
+  }
 }

@@ -21,5 +21,7 @@
   "source_access_cross_institution_share@1.0.1": "2f9278161b093d9589f9274ba1235b992ffb1f22c45fde038aba86e1fbfe0f61",
   "source_access_within_institution_share@1.0.1": "53d5eca153339e5aee6aecc2a25613eff76506c329b8a592d575548347f6ca1a",
   "multi_repository_pdf_share@2.0.0": "0a442211d3ccbfee0edac325c67544709a7721fc45de7afaad550f31ebf96e35",
-  "multi_repository_pdf_share@3.0.0": "ac5b40a9eec898370959789961de3fb97f4ed3499ba5995d8aec65d00b2304cb"
+  "multi_repository_pdf_share@3.0.0": "ac5b40a9eec898370959789961de3fb97f4ed3499ba5995d8aec65d00b2304cb",
+  "source_access_pdf_coverage@1.0.0": "d66739d91329ec3859600a258d4db164ec720010c53c9fac6221f85f2f2c727a",
+  "source_access_pdf_share@1.0.0": "d297bfe7b02b4289267ab62f239d4505690501c1b79785355cba75606b49f091"
 }

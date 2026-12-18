@@ -1,6 +1,6 @@
-# Theme 3 dashboard storyboard · v2.0
+# Theme 3 dashboard storyboard · v2.1
 
-Status: current v2.0 release; baseline under review. Updated 16 December 2026. Requirement source: Pascal Braak's proposal, internally updated9 December2026. The v1.1.1 review candidate is explicitly excluded. The default dashboard link redirects to v2.0; the versioned v1.1 dashboard and storyboard remain unchanged. The calculation changes and requirements mapping are documented in `docs/theme-3-v2-data-setup.md` and `docs/theme-3-v2-requirements-traceability.md`.
+Status: current v2.1 release; baseline under review. Updated 18 December 2026. Requirement source: Pascal Braak's proposal, internally updated9 December2026. The v1.1.1 review candidate is explicitly excluded. The default dashboard link redirects to v2.1; the versioned v1.1 dashboard and storyboard remain unchanged. The calculation changes and requirements mapping are documented in `docs/theme-3-v2-data-setup.md` and `docs/theme-3-v2-requirements-traceability.md`.
 
 ## Decisions and purpose
 
@@ -82,13 +82,13 @@ Validate independently against raw source fields, not only the derived output. R
 
 The proposal's partner-feedback timeline is displayed as project context: review in earlyJanuary2027, presentation at endJanuary, feedback evaluation by endFebruary. Data-repair timing and BROCCOLI migration remain open project decisions. No migration or source refresh is implied by this release.
 
-v2.0 denotes a new analysis contract and storyboard, not better source data. The versioned v1.1 page remains intact. The stable latest link now redirects to the version-pinned v2.0 page; this current storyboard and STORYBOARD-v2.0.md are aligned.
+v2.1 denotes a new analysis contract and storyboard, not better source data. The versioned v1.1 page remains intact. The stable latest link now redirects to the version-pinned v2.1 page; this current storyboard and STORYBOARD-v2.1.md are aligned.
 
-## Presentation revision · 16 December 2026
+## Presentation revision · 18 December 2026
 
-Restored the opening missing-PDF percentage in the v2.0 candidate. All-source selection remains 88,346 / 268,873 = 32.9%; partner default remains 76,506 / 230,901 = 33.1%. Source, matching, PDF eligibility and metric SQL are unchanged. The new build attempt retains the previous presentation and validation evidence. The user then chose a single-page story with all main charts visible, left-hand filters and expandable methods. The agreed layout is recorded in `docs/theme-3-v2-ux-options.md`.
+Restored the opening missing-PDF percentage in the v2.1 candidate. All-source selection remains 88,346 / 268,873 = 32.9%; partner default remains 76,506 / 230,901 = 33.1%. Source, matching, PDF eligibility and metric SQL are unchanged. The new build attempt retains the previous presentation and validation evidence. The user then chose a single-page story with all main charts visible, left-hand filters and expandable methods. The agreed layout is recorded in `docs/theme-3-v2-ux-options.md`.
 
-## Agreed single-page layout · 16 December 2026
+## Agreed single-page layout · 18 December 2026
 
 All main charts remain in the page: overall copy coverage, publication-year gaps, redundancy, attached-PDF access, Taverne and publisher gaps. No tab or institution-only mode replaces the overall story. The existing controls remain on the left; institution/type option panels are proper expandable filters.
 
@@ -98,7 +98,7 @@ Keep a prominent incomplete-data/work-in-progress banner above the charts. Alway
 
 No snapshot, metric definition, matching, PDF eligibility, filter selection or denominator changes accompany this presentation revision.
 
-## Metric governance and whitespace revision · 16 December 2026
+## Metric governance and whitespace revision · 18 December 2026
 
 The metric register is the source for method-panel definitions, units, numerators, denominators and decision status. The historical Taverne-marker share among PDF-bearing publications and the v2 reported-open Taverne share of all publications are separate metric IDs. The v2 Taverne replacement headline is explicitly provisional; technical checks are not user approval. Count definitions remain unchanged in this revision.
 
@@ -106,11 +106,11 @@ Data snapshot, rule/metric versions, active selection and dashboard release are 
 
 On wider screens each section places the takeaway, scope and chart in the wider left column; Embed, Explore and method expansions occupy a quieter right column. Larger section gaps, chart-row spacing, line height and an unboxed methods area preserve whitespace. At narrower widths the detail column follows the chart; the global filters stay on the left until the mobile layout. All main charts and the prominent coverage/incomplete-data warning remain in one page.
 
-## Filter-only institution/type navigation · 16 December 2026
+## Filter-only institution/type navigation · 18 December 2026
 
 The global filters remain in a sticky left rail for desktop and tablet layouts, with an explicit same-row grid placement beside the charts. On small screens they open in a left drawer from a clearly labelled Filters button, rather than becoming a long form above the story. Remove the separate “Explore by institution” and “Explore by publication type” overview tables; readers make those selections through the side filters. Keep methods/SQL on the right and the existing year/publisher evidence views. No metric, source, denominator or default selection changes.
 
-## Directly selectable source access filters and report overlaps · 16 December 2026
+## Directly selectable source access filters and report overlaps · 18 December 2026
 
 Institutions and publication types use always-visible checkbox lists with Select all and Clear, rather than expandable filter summaries. Source presets use visible radio choices. Access types use the actual supplied publication-record labels: Open access, Embargoed, Restricted, Metadata only and Unknown. Year controls stay unchanged. Remove the PDF-access and Taverne filter controls. Do not invent Closed/Hybrid labels or treat differing reports as Hybrid.
 
@@ -118,17 +118,17 @@ Access selections choose publications having any checked source access report; P
 
 Keep overall publication/PDF totals deduplicated and retain the separate attached-PDF access view. Access-category shares use distinct selected publications as denominator and may sum above 100%; the overlap explanation stays visible. Selecting only one access category gives no multiple-category counts in that breakdown. The rule and decision are recorded as source-access-filter 1.0.0, D006 and ruleset 2.1.1, with new source-access metrics in register 1.1.1. Snapshot 740 and all default headline values are unchanged.
 
-## Partner-only universe and resizable reading panels · 16 December 2026
+## Partner-only universe and resizable reading panels · 18 December 2026
 
 D007 removes the Source selection control. Current filters, counts, SQL and embeds use only DURF partner records. Stable publication identities retain the original v9 matching lineage; non-partner records do not contribute to reporting. Copy-location and supporting cross-record PDF evidence are now recomputed within partner repositories across the retained snapshot. The current default remains 230,901 publications, 154,395 with selected PDF evidence and 76,506 without. Partner-only all-snapshot locations give 76,441 with zero locations, 144,192 with one and 10,268 (4.4%) with two or more; 65 publications have PDF evidence only outside the selected partner records/year/type. Historical all-source figures earlier in this storyboard are comparison evidence, not an available dashboard preset. The redundancy metric is version 2.0.0 under ruleset 2.2.0.
 
 Each main chart has SQL and Embed above its visual. Expanded right-hand views have their own SQL and view-specific embed controls, preserving global filters and any local publisher/year selection. Documentation/table openings widen the right panel and show a resize cue. A keyboard-accessible draggable divider adjusts each chart/detail split independently; double-click resets it. On narrow screens details stack below the chart. Scope and incomplete-harvest caveats remain in embeds. None of these layout changes affects a metric numerator or denominator.
 
-## Separate redundancy detail tables · 16 December 2026
+## Separate redundancy detail tables · 18 December 2026
 
 Split the combined institution/year redundancy table into two independently expandable views: “Explore redundancy by institution” and “Explore redundancy by year.” Each has its own correctly scoped SQL and table-specific embed control. Both use the same existing group totals and denominators; the reporting universe, matching, PDF rules and headline numbers are unchanged.
 
-## PDF-bearing redundancy and publisher access detail · 16 December 2026
+## PDF-bearing redundancy and publisher access detail · 18 December 2026
 
 D008 supersedes the all-publication redundancy denominator described earlier. Keep the opening PDF coverage unchanged. The redundancy section then follows the same 154,395 publications with selected institutional PDF evidence: 144,127 (93.3%) have evidence at one partner endpoint and 10,268 (6.7%) at two or more, across the retained partner snapshot. Remove the no-PDF category from this chart and both detail tables. State the PDF-bearing denominator visibly; the two categories sum to that cohort. Empty PDF cohorts show a dash, not 0%. The historical 4.4% used all 230,901 publications; its arithmetic was valid but answered a different question. Rule history retains it. Metric version 3.0.0, register 1.3.0, ruleset 2.3.0; source snapshot and matching stay unchanged.
 
@@ -138,20 +138,30 @@ Keep the copy/access distinction visible: an embargoed/restricted publication ca
 
 Independent raw-record and attachment audits are retained per run with exact queries, results, source/code hashes and publication examples. Shared metadata is not evidence of duplicate stored PDFs; repository endpoints are not proof of independent storage. See docs/theme-3-copy-access-redundancy-audit.md.
 
-## Searchable annual Taverne detail · 16 December 2026
+## Searchable annual Taverne detail · 18 December 2026
 
 The Taverne detail table has an institution-name search and a separate Publication year column. Within the active global filters, display one row per institution and publication year, with distinct publication total, same-file Open access Taverne PDF count and share of that institution/year total. Choosing one institution through the side filters, or finding it in this table's search, yields annual counts. Do not mix institution-total rows and whole-selection year rows. Search affects this detail only; SQL, embed and downloadable detail provenance retain it. AMC/VUmc endpoints merge under Amsterdam UMC before grouping. Institution/year rows are not additive to global totals when publications are shared. Taverne definitions, denominators, source snapshot and headline counts are unchanged.
 
-## Discoverable publication-type choices · 16 December 2026
+## Discoverable publication-type choices · 18 December 2026
 
 Remove the publication-type search. Show the first four checkbox choices and a clearly labelled “More · show all 9 publication types” control (the number follows the data). Expanding displays every type without an internal list scrollbar; a “Show fewer” control collapses it again. Keep Select all, Clear and the selected-count summary. Disclosure does not change selection or any calculation. Embedded subsets containing later types open the full list automatically. Institution search and year controls are unchanged.
 
-## Discoverable institution choices · 16 December 2026
+## Discoverable institution choices · 18 December 2026
 
 Replace the institution list's internal scrollbar with the same More/Show fewer disclosure used for publication types. Initially display four institution checkboxes and “More · show all 11 institutions” (number follows the data). Keep institution search; searching reveals every matching choice without a hidden internal scroll or a further disclosure step. Expanding/collapsing/searching does not itself change selection or metrics. Select all, Clear and selection summary remain. The sidebar itself can scroll naturally when expanded lists exceed screen height.
 
-## Current-release deployment · 16 December 2026
+## Current-release deployment · 18 December 2026
 
-Use the existing static-page deployment convention: `static-v2.0.html` publishes as `03-full-text-capture-v2.0.html`, and `static.html` publishes as the stable `03-full-text-capture.html` redirect. Its latest-release marker, script, no-JavaScript fallback and manual link all target v2.0. Redirects preserve query parameters and fragments so saved filter selections and embeds keep working. Local `static.html` redirects to the sibling `static-v2.0.html`.
+Use the existing static-page deployment convention: `static-v2.1.html` publishes as `03-full-text-capture-v2.1.html`, and `static.html` publishes as the stable `03-full-text-capture.html` redirect. Its latest-release marker, script, no-JavaScript fallback and manual link all target v2.1. Redirects preserve query parameters and fragments so saved filter selections and embeds keep working. Local `static.html` redirects to the sibling `static-v2.1.html`.
 
-STORYBOARD.md is the current storyboard and matches STORYBOARD-v2.0.md. Keep static-v1.1.html and STORYBOARD-v1.1.md unchanged at their versioned paths. A deployment promotion changes the latest pointer and release labels, not snapshot 740, metric definitions, deduplication, denominators or source-quality caveats. Technical release status does not resolve the separately recorded provisional Taverne definition.
+STORYBOARD.md is the current storyboard and matches STORYBOARD-v2.1.md. Keep static-v1.1.html and STORYBOARD-v1.1.md unchanged at their versioned paths. A deployment promotion changes the latest pointer and release labels, not snapshot 740, metric definitions, deduplication, denominators or source-quality caveats. Technical release status does not resolve the separately recorded provisional Taverne definition.
+
+## Publication access crossed with PDF presence · D009 · 18 December 2026
+
+Replace the two prominent, differently labelled access charts with one source-publication-access view. For each category, show paired bars: its share of all selected publications and its share of selected publications with an institutional PDF. Both bars use the same source publication-access category and display their distinct-publication numerator and denominator. Also state PDF coverage within the category, with missing counts. File-level access-label charts remain separate diagnostics behind methods.
+
+Count each publication once per source access category. One publication reported Open access at VU and Embargoed at Maastricht can contribute to both categories. Repeating the same VU record or PDF ten times within Open access contributes once. A PDF counts only in categories supported by records that carry both that category and institutional PDF evidence. Never borrow VU Open access PDF evidence for a Maastricht Embargoed record without its own PDF evidence. Across different institutions with the same category, merge evidence and count that publication/category once. The existing DOI-first matching, fallback identity, partner scope and type exclusions stay unchanged.
+
+Overall publication/PDF totals, Taverne, publishers and redundancy retain their existing deduplication and denominators. Source snapshot 740 is reused. New metric source_access_pdf_coverage 1.0.0 is a separately registered ratio, under register 1.4.0 and ruleset 2.4.0. Preserve v2.0 artifacts; current storyboard and default redirect advance to v2.1.
+
+The PDF-share bars use all selected PDF-bearing publications as denominator; overlapping categories may sum above 100%. Register the separate ratio source_access_pdf_share 1.0.0 alongside source_access_pdf_coverage 1.0.0. At default selection, Open access has 128,630 publications (55.7% of 230,901) and same-category PDF evidence for 128,369 (83.1% of 154,395 PDF-bearing publications). Within Open access, 261 lack PDF evidence on Open access records. These 261 differ from the 259 overall missing PDFs among the Open access cohort because two publications have PDF evidence only on records with another category. Preserve both definitions rather than borrowing that evidence for the Open access category.

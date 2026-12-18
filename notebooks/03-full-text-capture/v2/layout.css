@@ -31,3 +31,5 @@ html[data-embed] .story-divider{display:none}html[data-embed] .story{display:blo
 #type-options{max-height:none;overflow:visible}.filter-more{display:inline-flex;align-self:flex-start;border:0;background:transparent;color:var(--primary);padding:.5rem 0;height:auto;min-height:0;font-size:var(--text-8);font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
 
 #institution-options{max-height:none;overflow:visible}
+
+#source-access-bars .segment.one{background:var(--muted-foreground)}#source-access-bars>.v2bar>.v2bar{margin:1rem 0 1.25rem}
